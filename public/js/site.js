@@ -4,6 +4,44 @@
 	const plural = (n, singolare, plurale) => `${n} ${n === 1 ? singolare : plurale}`;
 
 	// ---------------------------------------------------------------
+	// 0. Menu mobile (hamburger con aria-expanded)
+	// ---------------------------------------------------------------
+	const siteHeader = doc.querySelector("[data-site-header]");
+	const navToggle = doc.querySelector("[data-nav-toggle]");
+
+	if (siteHeader && navToggle) {
+		const isNavOpen = () => navToggle.getAttribute("aria-expanded") === "true";
+
+		const setNav = (open) => {
+			siteHeader.classList.toggle("nav-open", open);
+			doc.body.classList.toggle("nav-open", open);
+			navToggle.setAttribute("aria-expanded", String(open));
+			navToggle.setAttribute("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+		};
+
+		navToggle.addEventListener("click", () => setNav(!isNavOpen()));
+
+		doc.addEventListener("click", (event) => {
+			if (event.target.closest("[data-nav-scrim], #site-nav a")) {
+				setNav(false);
+			}
+		});
+
+		doc.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && isNavOpen()) {
+				setNav(false);
+				navToggle.focus();
+			}
+		});
+
+		window.matchMedia("(min-width: 60rem)").addEventListener("change", (event) => {
+			if (event.matches) {
+				setNav(false);
+			}
+		});
+	}
+
+	// ---------------------------------------------------------------
 	// 1. Filtri per medium (home)
 	// ---------------------------------------------------------------
 	const filterBar = doc.querySelector("[data-filter-bar]");
