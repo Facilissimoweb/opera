@@ -143,6 +143,22 @@ layout: layouts/base.njk
 			</aside>
 		</div>
 
+		{% if immagini and (immagini | length) > 1 %}
+		<section class="opera-gallery" aria-label="Altre foto del progetto">
+			<ul class="opera-gallery-list">
+				{% for img in immagini %}
+				{% if img != immagine %}
+				<li class="opera-gallery-item">
+					<a href="{{ img }}" data-lightbox data-caption="{{ title }}" data-meta="{{ catLabel }} · {{ annata }}{% if tecnica %} · {{ tecnica }}{% endif %}" data-alt="{{ immagine_alt or title }}" aria-label="Ingrandisci la foto {{ loop.index }} di {{ title }}">
+						<img src="{{ img }}" alt="{{ immagine_alt or title }}" loading="lazy" decoding="async">
+					</a>
+				</li>
+				{% endif %}
+				{% endfor %}
+			</ul>
+		</section>
+		{% endif %}
+
 		{% if content %}
 		<div class="prose opera-body opera-body--wide">
 			{{ content | safe }}

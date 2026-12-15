@@ -68,6 +68,8 @@ estratto: "Una frase di presentazione per le schede e i motori di ricerca."
 tecnica: "Olio su tela"
 dimensioni: "80 × 60 cm"
 immagine: "/img/opere/nuovo-dipinto.jpg"
+# Per un progetto fotografico (categoria foto) puoi usare al posto di immagine:
+# immagini: ["/img/opere/foto-1.jpg", "/img/opere/foto-2.jpg"]
 immagine_alt: "Descrizione dell'immagine per l'accessibilità."
 note_processo: "Note di lavorazione mostrate nella scheda."
 tags: [olio, studio]
@@ -76,7 +78,8 @@ tags: [olio, studio]
 Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 ```
 
-- **Foto e quadri**: basta `immagine`; si apre nel lightbox al clic.
+- **Foto (progetto fotografico)**: un file `.md` è un progetto fotografico, con un titolo e più foto. In Pages CMS carica le foto nel campo **Foto del progetto**: la prima diventa la copertina nel flusso, le altre compaiono nella galleria della scheda. Da file aggiungi `immagini: ["/img/opere/a.jpg", "/img/opere/b.jpg"]` (e `immagine` facoltativa per la copertina). Ogni foto si apre nel lightbox al clic.
+- **Quadri**: basta `immagine`; si apre nel lightbox al clic.
 - **Video**: aggiungi `video: "https://vimeo.com/ID"` oppure un link YouTube, più `durata`, `formato` e un'immagine di copertina in `immagine`. Il player si carica solo al clic.
 - **Audio**: usa `categoria: audio` e aggiungi `audio: "/audio/nome-file.mp3"`, più `durata` e `formato` se servono. `immagine` è facoltativa e diventa la copertina del player.
 - **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.

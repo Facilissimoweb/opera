@@ -78,7 +78,14 @@ content:
       - name: immagine
         label: Immagine
         type: image
-        description: "Per quadri e foto è l'immagine principale. Per i video è la copertina. Per l'audio è la copertina, facoltativa."
+        description: "Per quadri, video, audio e note è l'immagine principale o la copertina. Per la categoria Foto puoi lasciarla vuota e caricare le foto nel campo Foto del progetto: la prima foto diventa la copertina."
+      - name: immagini
+        label: Foto del progetto (solo categoria Foto)
+        type: image
+        description: "Per la categoria Foto. Carica tutte le foto del progetto fotografico, in ordine: la prima è la copertina nel flusso, le altre compaiono nella galleria della scheda. Trascinale per cambiarne l'ordine."
+        options:
+          multiple: true
+          unique: true
       - name: immagine_alt
         label: Descrizione dell'immagine (testo alternativo)
         type: text
