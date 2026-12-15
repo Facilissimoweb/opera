@@ -3,12 +3,13 @@ layout: layouts/page.njk
 title: Laboratorio
 eyebrow: Processo, studi, appunti
 lead: "Il luogo dove le opere prendono forma: bozzetti, prove di colore, work in progress e note di lavorazione. Qui si vede il metodo, non solo il risultato."
+testo_laboratorio: "Ogni lavoro finito nasce da una serie di passaggi: schizzi, telai preparati, strati di colore, errori e correzioni. Questa sezione raccoglie i materiali di lavoro mentre sono ancora aperti. Le opere completate vivono nel [flusso del diario](/#flusso)."
 eleventyNavigation:
   key: Laboratorio
   order: 2
 ---
 <section class="lab-note" aria-label="Come funziona il laboratorio">
-	<p>Ogni lavoro finito nasce da una serie di passaggi: schizzi, telai preparati, strati di colore, errori e correzioni. Questa sezione raccoglie i materiali di lavoro mentre sono ancora aperti. Le opere completate vivono nel <a href="/#flusso">flusso del diario</a>.</p>
+	{{ testo_laboratorio | markdown | safe }}
 </section>
 
 {% set opere = collections.laboratorio %}

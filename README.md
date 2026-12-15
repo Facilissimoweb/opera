@@ -34,8 +34,10 @@ Il sito si gestisce dal browser con [Pages CMS](https://app.pagescms.org/) (grat
 
 1. Apri <https://app.pagescms.org/> e accedi con GitHub usando l'account che ha accesso al repository `Facilissimoweb/opera`.
 2. Installa l'app GitHub di Pages CMS solo sul repository `Facilissimoweb/opera`.
-3. Apri il progetto: trovi **Opere e note**, **Pagina Info** e la libreria **Immagini**.
+3. Apri il progetto: trovi **Opere e note**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Info** e la libreria **Immagini**.
 4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** e salva. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
+
+Con **Pagina Home** cambi i testi della home senza toccare il codice: sopratitolo, titolo grande, testo di apertura, testi dei due pulsanti, titoli e sopratitoli delle due sezioni e testi e indirizzi dei link. I testi stanno in `content/index.njk`, nella parte tra le due righe `---` (front matter).
 
 Solo gli utenti GitHub con accesso in scrittura al repository possono accedere come manager. Non invitare collaboratori se il sito deve restare gestito solo da te. La configurazione dei campi è in [.pages.yml](.pages.yml).
 

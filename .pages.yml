@@ -171,6 +171,18 @@ content:
         type: string
         description: "Indirizzo interno, per esempio: /laboratorio/"
 
+  - name: laboratorio
+    label: Pagina Laboratorio
+    type: file
+    path: content/laboratorio.njk
+    fields:
+      - name: lead
+        label: Frase di apertura
+        type: text
+      - name: testo_laboratorio
+        label: Testo sotto la frase di apertura
+        type: rich-text
+
   - name: info
     label: Pagina Info
     type: file

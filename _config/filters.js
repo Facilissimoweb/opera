@@ -1,4 +1,7 @@
 import { DateTime } from "luxon";
+import MarkdownIt from "markdown-it";
+
+const markdown = new MarkdownIt({ html: false });
 
 const toDate = (dateObj, zone) =>
 	DateTime.fromJSDate(dateObj, { zone: zone || "utc" }).setLocale("it");
@@ -76,4 +79,9 @@ export default function(eleventyConfig) {
 	});
 
 	eleventyConfig.addFilter("videoEmbed", videoEmbed);
+
+	// Testo Markdown (usato per i testi modificabili da Pages CMS) reso in HTML
+	eleventyConfig.addFilter("markdown", (text) => {
+		return text ? markdown.render(String(text).trim()) : "";
+	});
 };
