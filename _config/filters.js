@@ -55,7 +55,7 @@ export default function(eleventyConfig) {
 
 	// Tag interni da non mostrare nelle schede
 	eleventyConfig.addFilter("filterTagList", (tags) => {
-		return (tags || []).filter((tag) => ["all", "opera", "posts"].indexOf(tag) === -1);
+		return (tags || []).filter((tag) => ["all", "opera", "poesia", "posts"].indexOf(tag) === -1);
 	});
 
 	// Opere di una categoria, nell'ordine della collezione
@@ -79,6 +79,19 @@ export default function(eleventyConfig) {
 	});
 
 	eleventyConfig.addFilter("videoEmbed", videoEmbed);
+
+	// Testo di una poesia: conserva gli a capo, strofe separate da riga vuota
+	eleventyConfig.addFilter("versi", (text) => {
+		if (!text) {
+			return "";
+		}
+		const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+		return String(text)
+			.trim()
+			.split(/\r?\n[ \t]*\r?\n/)
+			.map((stanza) => `<p>${escape(stanza.trim()).split(/\r?\n/).join("<br>")}</p>`)
+			.join("\n");
+	});
 
 	// Testo Markdown (usato per i testi modificabili da Pages CMS) reso in HTML
 	eleventyConfig.addFilter("markdown", (text) => {

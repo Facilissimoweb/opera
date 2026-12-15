@@ -1160,7 +1160,72 @@ button {
 	}
 }
 
-/* 12. Testi lunghi (Markdown) --------------------------------------------- */
+/* 12. Poesia ------------------------------------------------------------- */
+.poem-list {
+	max-width: 42rem;
+	border-top: 1px solid var(--line);
+	list-style: none;
+	padding: 0;
+}
+
+.poem-item {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.3rem 1rem;
+	padding: 0.95rem 0;
+	border-bottom: 1px solid var(--line);
+}
+
+.poem-item-title {
+	font-family: var(--font-display);
+	font-size: var(--step-1);
+	line-height: 1.25;
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.poem-item-title:hover {
+	color: var(--accent-ink);
+}
+
+.poem-item-date {
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+	color: var(--ink-soft);
+}
+
+.poem-text {
+	max-width: 36rem;
+	font-family: var(--font-display);
+	font-size: var(--step-1);
+	line-height: 1.7;
+	color: var(--ink);
+}
+
+.poem-text p + p {
+	margin-top: 1.4em;
+}
+
+.poem-note {
+	max-width: 36rem;
+	margin-top: 2rem;
+	font-style: italic;
+	color: var(--ink-soft);
+}
+
+.poem-back {
+	margin-top: 2.5rem;
+	font-family: var(--font-mono);
+	font-size: var(--step--1);
+}
+
+.poem-back a {
+	color: var(--accent-ink);
+}
+
+/* 13. Testi lunghi (Markdown) --------------------------------------------- */
 .prose {
 	max-width: 42rem;
 	font-size: var(--step-0);
@@ -1272,7 +1337,7 @@ button {
 	color: var(--accent);
 }
 
-/* 13. Video --------------------------------------------------------------- */
+/* 14. Video --------------------------------------------------------------- */
 .video-frame {
 	position: relative;
 	aspect-ratio: 16 / 9;

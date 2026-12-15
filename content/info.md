@@ -7,7 +7,7 @@ lead: '"Opera" è un laboratorio artistico e un diario multimediale. Questo arch
 description: Informazioni sul laboratorio artistico e sul diario multimediale Opera.
 eleventyNavigation:
   key: Info
-  order: 4
+  order: 5
 ---
 ## Il progetto
 

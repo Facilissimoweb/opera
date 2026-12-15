@@ -1,0 +1,23 @@
+---
+layout: layouts/page.njk
+title: Poesia
+eyebrow: Versi
+lead: "Una sezione dedicata alla poesia."
+testo_vuoto: "Le poesie arriveranno presto."
+eleventyNavigation:
+  key: Poesia
+  order: 4
+---
+{% set poesie = collections.poesie %}
+{% if (poesie | length) > 0 %}
+<ol class="poem-list">
+	{% for poesia in poesie %}
+	<li class="poem-item">
+		<a class="poem-item-title" href="{{ poesia.url }}">{{ poesia.data.title }}</a>
+		<time class="poem-item-date" datetime="{{ poesia.date | htmlDateString }}">{{ poesia.date | readableDate("d MMMM yyyy") }}</time>
+	</li>
+	{% endfor %}
+</ol>
+{% else %}
+<p class="empty-state">{{ testo_vuoto }}</p>
+{% endif %}

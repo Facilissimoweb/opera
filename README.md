@@ -16,11 +16,12 @@ npm run build     # build di produzione nella cartella _site/
 | --- | --- |
 | `content/` | Pagine e contenuti in Markdown/Nunjucks (`index.njk`, `laboratorio.njk`, `archivio.njk`, `info.md`, `404.njk`) |
 | `content/opere/` | Un file `.md` per ogni opera, foto, video o nota del diario |
+| `content/poesie/` | Un file `.md` per ogni poesia (sezione Poesia, pagina `/poesia/`) |
 | `_data/metadata.json` | Nome del sito, descrizione, URL, autore, email, immagine social, testi e link del piè di pagina |
 | `_data/categorie.json` | Categorie del flusso (Quadri, Foto, Video, Diario / Note) e relative descrizioni |
 | `_config/filters.js` | Filtri Nunjucks: date in italiano, filtro per categoria, raggruppamento per anno, embed video, Markdown in HTML |
-| `_config/collections.js` | Collezioni `opere`, `laboratorio`, `evidenza` |
-| `_includes/layouts/` | Layout: `base.njk`, `home.njk`, `page.njk`, `opera.njk` |
+| `_config/collections.js` | Collezioni `opere`, `laboratorio`, `evidenza`, `poesie` |
+| `_includes/layouts/` | Layout: `base.njk`, `home.njk`, `page.njk`, `opera.njk`, `poesia.njk` |
 | `_includes/partials/` | Partial: scheda nel flusso, filtri, elenco, player video |
 | `css/index.css` | Stili del sito (inclusi inline nella build) |
 | `public/img/opere/` | Immagini delle opere (servite su `/img/opere/...`) |
@@ -35,14 +36,16 @@ Il sito si gestisce dal browser con [Pages CMS](https://app.pagescms.org/) (grat
 
 1. Apri <https://app.pagescms.org/> e accedi con GitHub usando l'account che ha accesso al repository `Facilissimoweb/opera`.
 2. Installa l'app GitHub di Pages CMS solo sul repository `Facilissimoweb/opera`.
-3. Apri il progetto: trovi **Opere e note**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Archivio**, **Pagina Info**, **Impostazioni sito**, **Categorie** e la libreria **Immagini**.
-4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** e salva. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
+3. Apri il progetto: trovi **Opere e note**, **Poesie**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Archivio**, **Pagina Poesia**, **Pagina Info**, **Impostazioni sito**, **Categorie** e la libreria **Immagini**.
+4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** e salva. Per una poesia scegli **Poesie → New entry** e incolla il testo nel campo **Poesia**. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
 
 Cosa cambi dalle voci del browser:
 
 - **Pagina Home**: sopratitolo, titolo grande, testo di apertura (anche su più paragrafi), testi dei due pulsanti, titoli e sopratitoli delle due sezioni e testi e indirizzi dei link. I testi stanno in `content/index.njk`, nel front matter.
 - **Pagina Laboratorio**: titolo, sopratitolo, frase di apertura, paragrafo introduttivo e testo quando l'elenco è vuoto (`content/laboratorio.njk`).
 - **Pagina Archivio**: titolo, sopratitolo, frase di apertura e testo quando l'archivio è vuoto (`content/archivio.njk`).
+- **Pagina Poesia**: titolo, sopratitolo, frase di apertura e testo quando non ci sono poesie (`content/poesia.njk`).
+- **Poesie**: titolo, data, testo della poesia, nota facoltativa e bozza (`content/poesie/`). Gli a capo restano com'è scritti; una riga vuota separa le strofe.
 - **Impostazioni sito**: nome, tagline, descrizione, autore, email, immagine social, riga e link del piè di pagina (`_data/metadata.json`).
 - **Categorie**: nomi, nomi brevi, nomi singolari e descrizioni delle categorie (`_data/categorie.json`).
 
@@ -76,6 +79,25 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 - **Video**: aggiungi `video: "https://vimeo.com/ID"` oppure un link YouTube, più `durata`, `formato` e un'immagine di copertina in `immagine`. Il player si carica solo al clic.
 - **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.
 - **Bozze**: aggiungi `draft: true`; in locale è visibile, nella build di produzione viene esclusa.
+
+## Aggiungere una poesia (da file)
+
+Crea un file in `content/poesie/`, ad esempio `content/poesie/titolo.md`:
+
+```yaml
+---
+title: "Titolo della poesia"
+date: 2026-12-15            # data di pubblicazione
+testo: |
+  Prima riga della poesia
+  Seconda riga della poesia
+
+  Dopo una riga vuota inizia la strofa successiva.
+nota: "Una riga di commento, se serve."
+---
+```
+
+Il campo `testo` è obbligatorio. Il corpo del file non serve. Per una bozza aggiungi `draft: true`.
 
 ## Caricare o sostituire le immagini
 

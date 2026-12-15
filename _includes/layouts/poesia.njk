@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+---
+<article class="wrap poem">
+	<header class="page-head">
+		<p class="eyebrow"><a href="/poesia/">Poesia</a></p>
+		<h1 class="page-title">{{ title }}</h1>
+		<p class="opera-sub">
+			<time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+		</p>
+	</header>
+
+	<div class="poem-text">
+		{{ testo | versi | safe }}
+	</div>
+
+	{% if nota %}
+	<p class="poem-note">{{ nota }}</p>
+	{% endif %}
+
+	<p class="poem-back"><a href="/poesia/">← Tutte le poesie</a></p>
+</article>

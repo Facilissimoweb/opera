@@ -1,5 +1,5 @@
 # Configurazione di Pages CMS (https://pagescms.org) per il sito Opera.
-# Descrive cosa si può modificare dal browser: opere/note, pagina Info e immagini.
+# Descrive cosa si può modificare dal browser: opere, poesie, pagine e immagini.
 # Ogni salvataggio crea un commit su GitHub; Vercel ripubblica il sito.
 
 media:
@@ -122,6 +122,46 @@ content:
         default: false
         description: "Visibile solo in locale, esclusa dalla build di produzione."
 
+  - name: poesie
+    label: Poesie
+    type: collection
+    path: content/poesie
+    exclude: [poesie.11tydata.js]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      search: [title, testo]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: testo
+        label: Poesia
+        type: text
+        required: true
+        description: "Scrivi la poesia così com'è: ogni a capo resta com'è. Lascia una riga vuota tra le strofe."
+      - name: nota
+        label: Nota (facoltativa)
+        type: text
+        description: "Una riga di commento sotto la poesia."
+      - name: draft
+        label: Bozza (non pubblicare)
+        type: boolean
+        default: false
+        description: "Visibile solo in locale, esclusa dalla build di produzione."
+
   - name: home
     label: Pagina Home
     type: file
@@ -210,6 +250,25 @@ content:
         type: text
       - name: testo_vuoto
         label: Testo quando l'archivio è vuoto
+        type: text
+
+  - name: poesia
+    label: Pagina Poesia
+    type: file
+    path: content/poesia.njk
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: eyebrow
+        label: Sopratitolo
+        type: string
+      - name: lead
+        label: Frase di apertura
+        type: text
+      - name: testo_vuoto
+        label: Testo quando non ci sono poesie
         type: text
 
   - name: info
