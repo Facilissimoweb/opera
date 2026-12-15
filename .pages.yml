@@ -3,11 +3,13 @@
 # Ogni salvataggio crea un commit su GitHub; Vercel ripubblica il sito.
 
 media:
-  input: public/img/opere
-  output: /img/opere
-  extensions: [jpg, jpeg, png, webp]
-  rename: safe
-  maxsize: 10MB
+  - name: immagini
+    label: Immagini
+    input: public/img/opere
+    output: /img/opere
+    extensions: [jpg, jpeg, png, webp]
+    rename: safe
+    maxsize: 10MB
 
 content:
   - name: opere
