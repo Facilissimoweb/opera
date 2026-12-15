@@ -75,18 +75,31 @@
 			}
 		};
 
+		const selectFilter = (button) => {
+			for (const item of buttons) {
+				item.setAttribute("aria-pressed", String(item === button));
+			}
+
+			applyFilter(button.dataset.filter, button.dataset.filterLabel || button.textContent.trim());
+		};
+
 		filterBar.addEventListener("click", (event) => {
 			const button = event.target.closest("[data-filter]");
 			if (!button) {
 				return;
 			}
 
-			for (const item of buttons) {
-				item.setAttribute("aria-pressed", String(item === button));
-			}
-
-			applyFilter(button.dataset.filter, button.dataset.filterLabel || button.textContent.trim());
+			selectFilter(button);
 		});
+
+		// Filtro iniziale da indirizzo, es. /?cat=quadri#flusso (link dall'Archivio)
+		const cat = new URLSearchParams(window.location.search).get("cat");
+		if (cat) {
+			const button = buttons.find((item) => item.dataset.filter === cat);
+			if (button) {
+				selectFilter(button);
+			}
+		}
 	}
 
 	// ---------------------------------------------------------------
