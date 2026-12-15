@@ -7,12 +7,12 @@ layout: layouts/base.njk
 <div class="wrap">
 	<section class="hero" aria-labelledby="hero-title">
 		<div class="hero-copy">
-			<p class="eyebrow">Laboratorio artistico <span class="sep" aria-hidden="true">·</span> Diario multimediale</p>
-			<h1 class="hero-title" id="hero-title">Opera<span class="hero-period">.</span></h1>
-			<p class="hero-lead">Quadri, fotografie, video e appunti di lavorazione. Opere finite e studi in corso convivono nello stesso flusso, giorno dopo giorno.</p>
+			<p class="eyebrow">{{ sopratitolo }}</p>
+			<h1 class="hero-title" id="hero-title">{{ titolo_apertura }}<span class="hero-period">.</span></h1>
+			<p class="hero-lead">{{ testo_apertura }}</p>
 			<div class="hero-actions">
-				<a class="btn btn-solid" href="#flusso">Esplora il flusso</a>
-				<a class="btn" href="/laboratorio/">Entra nel laboratorio</a>
+				<a class="btn btn-solid" href="#flusso">{{ pulsante_principale }}</a>
+				<a class="btn" href="/laboratorio/">{{ pulsante_secondario }}</a>
 			</div>
 		</div>
 

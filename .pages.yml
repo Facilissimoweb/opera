@@ -122,6 +122,29 @@ content:
         default: false
         description: "Visibile solo in locale, esclusa dalla build di produzione."
 
+  - name: home
+    label: Pagina Home
+    type: file
+    path: content/index.njk
+    fields:
+      - name: sopratitolo
+        label: Sopratitolo
+        type: string
+      - name: titolo_apertura
+        label: Titolo grande
+        type: string
+        required: true
+        description: "Scrivi solo la parola: il punto finale lo aggiunge il sito."
+      - name: testo_apertura
+        label: Testo di apertura
+        type: text
+      - name: pulsante_principale
+        label: Pulsante principale
+        type: string
+      - name: pulsante_secondario
+        label: Pulsante secondario
+        type: string
+
   - name: info
     label: Pagina Info
     type: file
