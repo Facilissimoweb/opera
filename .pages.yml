@@ -147,15 +147,29 @@ content:
       - name: titolo_flusso
         label: Titolo sezione flusso
         type: string
+      - name: sopra_flusso
+        label: Sopratitolo sezione flusso
+        type: string
       - name: link_flusso
         label: Testo del link all'archivio
         type: string
+      - name: url_flusso
+        label: Indirizzo del link all'archivio
+        type: string
+        description: "Indirizzo interno, per esempio: /archivio/"
       - name: titolo_laboratorio
         label: Titolo sezione laboratorio
+        type: string
+      - name: sopra_laboratorio
+        label: Sopratitolo sezione laboratorio
         type: string
       - name: link_laboratorio
         label: Testo del link al laboratorio
         type: string
+      - name: url_laboratorio
+        label: Indirizzo del link al laboratorio
+        type: string
+        description: "Indirizzo interno, per esempio: /laboratorio/"
 
   - name: info
     label: Pagina Info

@@ -33,10 +33,10 @@ layout: layouts/base.njk
 	<section class="flusso" id="flusso" aria-labelledby="flusso-title">
 		<header class="section-head">
 			<div>
-				<p class="eyebrow">Diario</p>
+				<p class="eyebrow">{{ sopra_flusso }}</p>
 				<h2 id="flusso-title">{{ titolo_flusso }}</h2>
 			</div>
-			<p class="section-note"><a class="text-link" href="/archivio/">{{ link_flusso }} <span aria-hidden="true">→</span></a></p>
+			<p class="section-note"><a class="text-link" href="{{ url_flusso }}">{{ link_flusso }} <span aria-hidden="true">→</span></a></p>
 		</header>
 
 		{% include "partials/filter-bar.njk" %}
@@ -48,10 +48,10 @@ layout: layouts/base.njk
 	<section class="lab-teaser" aria-labelledby="lab-title">
 		<header class="section-head">
 			<div>
-				<p class="eyebrow">Work in progress</p>
+				<p class="eyebrow">{{ sopra_laboratorio }}</p>
 				<h2 id="lab-title">{{ titolo_laboratorio }}</h2>
 			</div>
-			<p class="section-note"><a class="text-link" href="/laboratorio/">{{ link_laboratorio }} <span aria-hidden="true">→</span></a></p>
+			<p class="section-note"><a class="text-link" href="{{ url_laboratorio }}">{{ link_laboratorio }} <span aria-hidden="true">→</span></a></p>
 		</header>
 
 		<div class="stream stream--compact">
