@@ -1,0 +1,152 @@
+# Configurazione di Pages CMS (https://pagescms.org) per il sito Opera.
+# Descrive cosa si può modificare dal browser: opere/note, pagina Info e immagini.
+# Ogni salvataggio crea un commit su GitHub; Vercel ripubblica il sito.
+
+media:
+  input: public/img/opere
+  output: /img/opere
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+  maxsize: 10MB
+
+content:
+  - name: opere
+    label: Opere e note
+    type: collection
+    path: content/opere
+    exclude: [opere.11tydata.js]
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, categoria, stato]
+      primary: title
+      sort: [date, title]
+      search: [title, estratto, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: date
+        label: Data
+        type: date
+        required: true
+        description: "Ordina il flusso e l'archivio. Come predefinita viene proposta la data di oggi."
+        options:
+          format: yyyy-MM-dd
+      - name: categoria
+        label: Categoria / Medium
+        type: select
+        required: true
+        options:
+          values:
+            - { value: quadri, label: Quadri }
+            - { value: foto, label: Foto }
+            - { value: video, label: Video }
+            - { value: diario, label: Diario / Note }
+      - name: stato
+        label: Stato
+        type: select
+        default: finito
+        options:
+          values:
+            - { value: finito, label: Finito }
+            - { value: in corso, label: In corso }
+      - name: estratto
+        label: Frase di presentazione
+        type: text
+        required: true
+        description: "Compare nelle schede del flusso, nella descrizione per i motori di ricerca e nelle anteprime social."
+        options:
+          maxlength: 300
+      - name: body
+        label: Testo
+        type: rich-text
+        description: "Il testo esteso della scheda. Per le note del diario è il corpo dell'articolo."
+      - name: immagine
+        label: Immagine
+        type: image
+        description: "Per quadri e foto è l'immagine principale. Per i video è la copertina."
+      - name: immagine_alt
+        label: Descrizione dell'immagine (testo alternativo)
+        type: text
+        description: "Descrivi ciò che si vede. Serve alle persone non vedenti e ai motori di ricerca."
+      - name: didascalia
+        label: Didascalia (solo note con immagine)
+        type: string
+      - name: tecnica
+        label: Tecnica / Medium
+        type: string
+        description: "Per quadri e foto, per esempio: Olio e pigmento su tela."
+      - name: dimensioni
+        label: Dimensioni
+        type: string
+        description: "Per quadri e foto, per esempio: 120 × 90 cm."
+      - name: durata
+        label: Durata (video)
+        type: string
+        description: "Per i video, per esempio: 3′ 42″."
+      - name: formato
+        label: Formato (video)
+        type: string
+        description: "Per i video, per esempio: 4K, 24 fps, suono ambiente."
+      - name: video
+        label: Link del video
+        type: string
+        description: "Solo per la categoria Video. Incolla un link Vimeo o YouTube. Esempio: `https://vimeo.com/76979871`"
+      - name: note_processo
+        label: Note di processo
+        type: text
+        description: "Appunti su come è nato il lavoro: compaiono nella scheda."
+      - name: tags
+        label: Parole chiave
+        type: string
+        list: true
+      - name: laboratorio
+        label: Mostra nel Laboratorio
+        type: boolean
+        default: false
+        description: "Attiva per studi in corso, bozzetti e note di lavorazione."
+      - name: in_evidenza
+        label: In evidenza in apertura
+        type: boolean
+        default: false
+        description: "Attiva per usare l'immagine come apertura della home."
+      - name: draft
+        label: Bozza (non pubblicare)
+        type: boolean
+        default: false
+        description: "Visibile solo in locale, esclusa dalla build di produzione."
+
+  - name: info
+    label: Pagina Info
+    type: file
+    path: content/info.md
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: eyebrow
+        label: Sopratitolo
+        type: string
+      - name: lead
+        label: Introduzione
+        type: text
+      - name: description
+        label: Descrizione per i motori di ricerca
+        type: text
+      - name: body
+        label: Testo
+        type: rich-text
+
+settings:
+  content:
+    merge: true
+  commit:
+    templates:
+      create: "Nuovo contenuto: {filename} (Pages CMS)"
+      update: "Contenuto aggiornato: {path} (Pages CMS)"
+      delete: "Contenuto eliminato: {path} (Pages CMS)"

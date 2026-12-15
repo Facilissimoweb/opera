@@ -26,10 +26,22 @@ npm run build     # build di produzione nella cartella _site/
 | `public/img/opere/` | Immagini delle opere (servite su `/img/opere/...`) |
 | `public/js/site.js` | Filtri, lightbox e caricamento video al clic |
 | `vercel.json` | Routing con barra finale, build e cache |
+| `.pages.yml` | Configurazione di Pages CMS: campi modificabili dal browser e cartella immagini |
 
-## Aggiungere un'opera o una nota
+## Aggiungere contenuti dal browser (Pages CMS)
 
-Crea un file in `content/opere/`, ad esempio `content/opere/nuovo-dipinto.md`:
+Il sito si gestisce dal browser con [Pages CMS](https://app.pagescms.org/) (gratuito), senza toccare il codice:
+
+1. Apri <https://app.pagescms.org/> e accedi con GitHub usando l'account che ha accesso al repository `Facilissimoweb/opera`.
+2. Installa l'app GitHub di Pages CMS solo sul repository `Facilissimoweb/opera`.
+3. Apri il progetto: trovi **Opere e note**, **Pagina Info** e la libreria **Immagini**.
+4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** e salva. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
+
+Solo gli utenti GitHub con accesso in scrittura al repository possono accedere come manager. Non invitare collaboratori se il sito deve restare gestito solo da te. La configurazione dei campi è in [.pages.yml](.pages.yml).
+
+## Aggiungere un'opera o una nota (da file)
+
+In alternativa puoi creare un file in `content/opere/`, ad esempio `content/opere/nuovo-dipinto.md`:
 
 ```yaml
 ---
@@ -58,11 +70,11 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 
 ## Sostituire le immagini
 
-Le immagini attuali in `public/img/opere/` sono segnaposto. Carica le tue foto con lo stesso nome di file indicato nel frontmatter, oppure aggiorna il campo `immagine`. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
+Le immagini attuali in `public/img/opere/` sono segnaposto. Carica le tue foto dal campo **Immagine** di Pages CMS (finiscono in `public/img/opere/`), oppure sostituisci i file mantenendo lo stesso nome. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
 
 ## Dati personali e contatti
 
-Modifica `_data/metadata.js` con nome, email reale e descrizione. L'indirizzo attuale (`studio@opera.example`) è un segnaposto.
+Nome, descrizione ed email di contatto (`mariateresarogani@gmail.com`) sono in `_data/metadata.js`. L'email compare nella pagina Info.
 
 ## Deploy su Vercel
 
