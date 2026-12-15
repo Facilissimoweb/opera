@@ -5,6 +5,7 @@ import pluginNavigation from "@11ty/eleventy-navigation";
 import pluginFilters from "./_config/filters.js";
 import pluginCollections from "./_config/collections.js";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 
 const metadata = JSON.parse(readFileSync(new URL("./_data/metadata.json", import.meta.url), "utf8"));
 
@@ -74,6 +75,12 @@ export default async function(eleventyConfig) {
 	});
 
 	eleventyConfig.addShortcode("currentYear", () => new Date().getFullYear());
+
+	// Versione automatica dei file in `public/`: cambia quando cambia il contenuto.
+	eleventyConfig.addFilter("assetVersion", (file) => {
+		const content = readFileSync(new URL(`./public/${file}`, import.meta.url));
+		return createHash("sha1").update(content).digest("hex").slice(0, 8);
+	});
 };
 
 export const config = {
