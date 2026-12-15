@@ -1,0 +1,23 @@
+{% if audio %}
+<div class="audio-panel{% if immagine %} audio-panel--cover{% endif %}">
+	{% if immagine %}
+	<figure class="audio-cover">
+		<img src="{{ immagine }}" alt="{{ immagine_alt or title }}" loading="lazy" decoding="async">
+	</figure>
+	{% endif %}
+	<div class="audio-body">
+		<p class="audio-eyebrow">Ascolta</p>
+		<p class="audio-title">{{ title }}</p>
+		<audio class="audio-player" controls preload="metadata" src="{{ audio }}">
+			Il tuo browser non supporta l'audio. <a href="{{ audio }}">Apri il file audio</a>.
+		</audio>
+	</div>
+</div>
+<p class="media-note">Il suono parte solo quando premi play. <a href="{{ audio }}" download>Scarica il file audio</a></p>
+{% elif immagine %}
+<figure class="audio-still">
+	<img src="{{ immagine }}" alt="{{ immagine_alt or title }}" decoding="async">
+</figure>
+{% else %}
+<p class="audio-fallback">File audio in arrivo.</p>
+{% endif %}

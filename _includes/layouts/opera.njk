@@ -62,9 +62,13 @@ layout: layouts/base.njk
 			{% endif %}
 		</div>
 
-		{% elif categoria == "video" %}
+		{% elif categoria == "video" or categoria == "audio" %}
 		<div class="opera-video">
+			{% if categoria == "audio" %}
+			{% include "partials/audio-player.njk" %}
+			{% else %}
 			{% include "partials/video-facade.njk" %}
+			{% endif %}
 		</div>
 
 		<div class="opera-grid opera-grid--video">

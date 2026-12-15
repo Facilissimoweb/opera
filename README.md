@@ -22,9 +22,10 @@ npm run build     # build di produzione nella cartella _site/
 | `_config/filters.js` | Filtri Nunjucks: date in italiano, filtro per categoria, raggruppamento per anno, embed video, Markdown in HTML |
 | `_config/collections.js` | Collezioni `opere`, `laboratorio`, `evidenza`, `poesie` |
 | `_includes/layouts/` | Layout: `base.njk`, `home.njk`, `page.njk`, `opera.njk`, `poesia.njk` |
-| `_includes/partials/` | Partial: scheda nel flusso, filtri, elenco, player video |
+| `_includes/partials/` | Partial: scheda nel flusso, filtri, elenco, player video e audio |
 | `css/index.css` | Stili del sito (inclusi inline nella build) |
 | `public/img/opere/` | Immagini delle opere (servite su `/img/opere/...`) |
+| `public/audio/` | File audio delle opere (serviti su `/audio/...`) |
 | `public/js/site.js` | Filtri, lightbox e caricamento video al clic |
 | `public/robots.txt` | Blocca i motori di ricerca: il sito è privato e non va indicizzato |
 | `vercel.json` | Routing con barra finale, build e cache |
@@ -36,8 +37,8 @@ Il sito si gestisce dal browser con [Pages CMS](https://app.pagescms.org/) (grat
 
 1. Apri <https://app.pagescms.org/> e accedi con GitHub usando l'account che ha accesso al repository `Facilissimoweb/opera`.
 2. Installa l'app GitHub di Pages CMS solo sul repository `Facilissimoweb/opera`.
-3. Apri il progetto: trovi **Opere e note**, **Poesie**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Archivio**, **Pagina Poesia**, **Pagina Info**, **Impostazioni sito**, **Categorie** e la libreria **Immagini**.
-4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** e salva. Per una poesia scegli **Poesie → New entry** e incolla il testo nel campo **Poesia**. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
+3. Apri il progetto: trovi **Opere e note**, **Poesie**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Archivio**, **Pagina Poesia**, **Pagina Info**, **Impostazioni sito**, **Categorie** e le librerie **Immagini** e **Audio**.
+4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** (e il file nel campo **File audio** se la categoria è Audio) e salva. Per una poesia scegli **Poesie → New entry** e incolla il testo nel campo **Poesia**. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
 
 Cosa cambi dalle voci del browser:
 
@@ -77,6 +78,7 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 
 - **Foto e quadri**: basta `immagine`; si apre nel lightbox al clic.
 - **Video**: aggiungi `video: "https://vimeo.com/ID"` oppure un link YouTube, più `durata`, `formato` e un'immagine di copertina in `immagine`. Il player si carica solo al clic.
+- **Audio**: usa `categoria: audio` e aggiungi `audio: "/audio/nome-file.mp3"`, più `durata` e `formato` se servono. `immagine` è facoltativa e diventa la copertina del player.
 - **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.
 - **Bozze**: aggiungi `draft: true`; in locale è visibile, nella build di produzione viene esclusa.
 
@@ -98,6 +100,12 @@ nota: "Una riga di commento, se serve."
 ```
 
 Il campo `testo` è obbligatorio. Il corpo del file non serve. Per una bozza aggiungi `draft: true`.
+
+## Caricare o sostituire i file audio
+
+I file audio delle opere sono in `public/audio/`. Per aggiungerne uno, imposta **Categoria / Medium** su **Audio** e carica il file nel campo **File audio**. Il file finisce in `public/audio/` e il campo si compila da solo con `/audio/nome-file.mp3`. Puoi caricare file anche dalla libreria **Audio** nella barra laterale. Formati ammessi: MP3, M4A, OGG, WAV. Meglio MP3, sotto i 50 MB. Su GitHub ogni file deve restare sotto i 100 MB.
+
+Da file basta il campo `audio: "/audio/nome-file.mp3"` con `categoria: audio`. `immagine` è facoltativa e diventa la copertina del player. La scheda mostra il player audio; il suono parte solo quando premi play.
 
 ## Caricare o sostituire le immagini
 

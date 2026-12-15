@@ -10,6 +10,13 @@ media:
     extensions: [jpg, jpeg, png, webp]
     rename: safe
     maxsize: 10MB
+  - name: audio
+    label: Audio
+    input: public/audio
+    output: /audio
+    extensions: [mp3, m4a, ogg, wav]
+    rename: safe
+    maxsize: 50MB
 
 content:
   - name: opere
@@ -47,6 +54,7 @@ content:
             - { value: quadri, label: Quadri }
             - { value: foto, label: Foto }
             - { value: video, label: Video }
+            - { value: audio, label: Audio }
             - { value: diario, label: Diario / Note }
       - name: stato
         label: Stato
@@ -70,7 +78,7 @@ content:
       - name: immagine
         label: Immagine
         type: image
-        description: "Per quadri e foto è l'immagine principale. Per i video è la copertina."
+        description: "Per quadri e foto è l'immagine principale. Per i video è la copertina. Per l'audio è la copertina, facoltativa."
       - name: immagine_alt
         label: Descrizione dell'immagine (testo alternativo)
         type: text
@@ -87,17 +95,23 @@ content:
         type: string
         description: "Per quadri e foto, per esempio: 120 × 90 cm."
       - name: durata
-        label: Durata (video)
+        label: Durata (video o audio)
         type: string
-        description: "Per i video, per esempio: 3′ 42″."
+        description: "Per video e audio, per esempio: 3′ 42″."
       - name: formato
-        label: Formato (video)
+        label: Formato (video o audio)
         type: string
-        description: "Per i video, per esempio: 4K, 24 fps, suono ambiente."
+        description: "Per video e audio, per esempio: 4K, 24 fps, suono ambiente. Oppure: MP3, 320 kbps."
       - name: video
         label: Link del video
         type: string
         description: "Solo per la categoria Video. Incolla un link Vimeo o YouTube. Esempio: `https://vimeo.com/76979871`"
+      - name: audio
+        label: File audio
+        type: file
+        description: "Solo per la categoria Audio. Carica un file MP3, M4A, OGG o WAV. Meglio MP3, sotto i 50 MB."
+        options:
+          media: audio
       - name: note_processo
         label: Note di processo
         type: text
@@ -393,6 +407,22 @@ content:
             type: text
       - name: video
         label: Video
+        type: object
+        fields:
+          - name: label
+            label: Nome
+            type: string
+          - name: shortLabel
+            label: Nome breve (facoltativo)
+            type: string
+          - name: singular
+            label: Nome singolare
+            type: string
+          - name: description
+            label: Descrizione
+            type: text
+      - name: audio
+        label: Audio
         type: object
         fields:
           - name: label

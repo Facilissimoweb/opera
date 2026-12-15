@@ -14,6 +14,11 @@
 		"singular": "Video",
 		"description": "Opere in movimento, performance e documenti di lavorazione."
 	},
+	"audio": {
+		"label": "Audio",
+		"singular": "Audio",
+		"description": "Registrazioni, suoni e letture: voce, ambiente e tessiture sonore."
+	},
 	"diario": {
 		"label": "Diario / Note",
 		"shortLabel": "Diario",

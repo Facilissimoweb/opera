@@ -1,13 +1,19 @@
 {% set d = opera.data %}
 {% set cat = categorie[d.categoria] %}
 {% set catLabel = cat.shortLabel or cat.label %}
+{% set isVideo = d.categoria == "video" %}
+{% set isAudio = d.categoria == "audio" %}
 <article class="card card--{{ d.categoria }}" data-categoria="{{ d.categoria }}" data-stato="{{ d.stato or 'finito' }}">
-	<div class="card-media{% if d.categoria == 'video' %} card-media--video{% endif %}{% if not d.immagine %} card-media--text{% endif %}">
-		{% if d.categoria == "video" and d.immagine %}
-		<a href="{{ opera.url }}" class="card-link-media" aria-label="Apri la scheda del video {{ d.title }}">
+	<div class="card-media{% if isVideo %} card-media--video{% endif %}{% if not d.immagine %} card-media--text{% endif %}">
+		{% if (isVideo or isAudio) and d.immagine %}
+		<a href="{{ opera.url }}" class="card-link-media" aria-label="Apri la scheda {% if isAudio %}dell'audio{% else %}del video{% endif %} {{ d.title }}">
 			<img src="{{ d.immagine }}" alt="{{ d.immagine_alt or d.title }}" loading="lazy" decoding="async">
 			<span class="play-badge" aria-hidden="true">
+				{% if isAudio %}
+				<svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" fill="currentColor"/></svg>
+				{% else %}
 				<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+				{% endif %}
 			</span>
 		</a>
 		{% elif d.immagine %}
@@ -16,10 +22,10 @@
 			<span class="zoom-badge" aria-hidden="true">Ingrandisci</span>
 		</a>
 		{% else %}
-		<a href="{{ opera.url }}" class="card-link-media card-text" aria-label="Leggi {{ d.title }}">
-			<span class="card-text-mark" aria-hidden="true">“</span>
+		<a href="{{ opera.url }}" class="card-link-media card-text" aria-label="{% if isAudio %}Ascolta{% else %}Leggi{% endif %} {{ d.title }}">
+			<span class="card-text-mark" aria-hidden="true">{% if isAudio %}♪{% else %}“{% endif %}</span>
 			<span class="card-text-quote">{{ d.estratto }}</span>
-			<span class="card-text-cta" aria-hidden="true">Leggi la nota →</span>
+			<span class="card-text-cta" aria-hidden="true">{% if isAudio %}Ascolta →{% else %}Leggi la nota →{% endif %}</span>
 		</a>
 		{% endif %}
 	</div>
