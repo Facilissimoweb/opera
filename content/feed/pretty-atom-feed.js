@@ -34,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			h("title", {}, title),
 			h("meta", { name: "viewport", content: "width=device-width, initial-scale=1" }),
 			h("style", {}, `body { font-family: system-ui, sans-serif; max-width: 40em; margin: 2em auto; padding: 0 1em; line-height: 1.5; }
-.notice { background: #fffbdd; padding: .5em 1em; }`),
+.notice { background: #f2f2f2; padding: .5em 1em; }`),
 		),
 		h("body", {},
 			h("p", { class: "notice" }, h("strong", {}, "This is a web feed."), " Subscribe by copying the URL from the address bar into your newsreader. ", h("a", { href: "https://aboutfeeds.com" }, "About Feeds")),
