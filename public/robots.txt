@@ -1,0 +1,3 @@
+# Sito privato: chiediamo ai motori di ricerca di non indicizzare le pagine.
+User-agent: *
+Disallow: /

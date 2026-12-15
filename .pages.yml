@@ -137,7 +137,7 @@ content:
         description: "Scrivi solo la parola: il punto finale lo aggiunge il sito."
       - name: testo_apertura
         label: Testo di apertura
-        type: text
+        type: rich-text
       - name: pulsante_principale
         label: Pulsante principale
         type: string
@@ -193,6 +193,25 @@ content:
         label: Testo quando l'elenco è vuoto
         type: text
 
+  - name: archivio
+    label: Pagina Archivio
+    type: file
+    path: content/archivio.njk
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: eyebrow
+        label: Sopratitolo
+        type: string
+      - name: lead
+        label: Frase di apertura
+        type: text
+      - name: testo_vuoto
+        label: Testo quando l'archivio è vuoto
+        type: text
+
   - name: info
     label: Pagina Info
     type: file
@@ -214,6 +233,137 @@ content:
       - name: body
         label: Testo
         type: rich-text
+
+  - name: impostazioni
+    label: Impostazioni sito
+    type: file
+    path: _data/metadata.json
+    fields:
+      - name: title
+        label: Nome del sito
+        type: string
+        required: true
+      - name: tagline
+        label: Tagline
+        type: string
+        description: "La frase corta sotto il nome, in testata e nel piè di pagina."
+      - name: description
+        label: Descrizione del sito
+        type: text
+        description: "Usata per i motori di ricerca e le anteprime social."
+      - name: url
+        label: Indirizzo del sito
+        type: string
+      - name: language
+        label: Lingua (codice)
+        type: string
+      - name: locale
+        label: Locale social (codice)
+        type: string
+      - name: author
+        label: Autore
+        type: object
+        fields:
+          - name: name
+            label: Nome
+            type: string
+          - name: email
+            label: Email di contatto
+            type: string
+          - name: url
+            label: Link alla pagina contatti
+            type: string
+      - name: image
+        label: Immagine per le anteprime social
+        type: image
+      - name: footer
+        label: Piè di pagina
+        type: object
+        fields:
+          - name: note
+            label: Riga sotto la tagline
+            type: text
+          - name: links
+            label: Link utili
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: Testo del link
+                type: string
+              - name: url
+                label: Indirizzo
+                type: string
+
+  - name: categorie
+    label: Categorie
+    type: file
+    path: _data/categorie.json
+    fields:
+      - name: quadri
+        label: Quadri
+        type: object
+        fields:
+          - name: label
+            label: Nome
+            type: string
+          - name: shortLabel
+            label: Nome breve (facoltativo)
+            type: string
+          - name: singular
+            label: Nome singolare
+            type: string
+          - name: description
+            label: Descrizione
+            type: text
+      - name: foto
+        label: Foto
+        type: object
+        fields:
+          - name: label
+            label: Nome
+            type: string
+          - name: shortLabel
+            label: Nome breve (facoltativo)
+            type: string
+          - name: singular
+            label: Nome singolare
+            type: string
+          - name: description
+            label: Descrizione
+            type: text
+      - name: video
+        label: Video
+        type: object
+        fields:
+          - name: label
+            label: Nome
+            type: string
+          - name: shortLabel
+            label: Nome breve (facoltativo)
+            type: string
+          - name: singular
+            label: Nome singolare
+            type: string
+          - name: description
+            label: Descrizione
+            type: text
+      - name: diario
+        label: Diario / Note
+        type: object
+        fields:
+          - name: label
+            label: Nome
+            type: string
+          - name: shortLabel
+            label: Nome breve (facoltativo)
+            type: string
+          - name: singular
+            label: Nome singolare
+            type: string
+          - name: description
+            label: Descrizione
+            type: text
 
 settings:
   content:

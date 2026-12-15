@@ -3,6 +3,7 @@ layout: layouts/page.njk
 title: Archivio
 eyebrow: Catalogo cronologico
 lead: "Tutto ciò che è passato dal laboratorio, anno per anno: opere finite, studi in corso e note. Per filtrare per medium, usa il flusso nella pagina del diario."
+testo_vuoto: "L'archivio è ancora vuoto. Il primo lavoro arriverà presto."
 eleventyNavigation:
   key: Archivio
   order: 3
@@ -45,6 +46,6 @@ eleventyNavigation:
 	{% endfor %}
 
 	{% if (collections.opere | length) == 0 %}
-	<p class="empty-state">L'archivio è ancora vuoto. Il primo lavoro arriverà presto.</p>
+	<p class="empty-state">{{ testo_vuoto }}</p>
 	{% endif %}
 </section>

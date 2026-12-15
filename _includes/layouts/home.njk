@@ -9,7 +9,7 @@ layout: layouts/base.njk
 		<div class="hero-copy">
 			<p class="eyebrow">{{ sopratitolo }}</p>
 			<h1 class="hero-title" id="hero-title">{{ titolo_apertura }}<span class="hero-period">.</span></h1>
-			<p class="hero-lead">{{ testo_apertura }}</p>
+			<div class="hero-lead">{{ testo_apertura | markdown | safe }}</div>
 			<div class="hero-actions">
 				<a class="btn btn-solid" href="#flusso">{{ pulsante_principale }}</a>
 				<a class="btn" href="/laboratorio/">{{ pulsante_secondario }}</a>

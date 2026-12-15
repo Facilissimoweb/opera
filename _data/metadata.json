@@ -1,0 +1,23 @@
+{
+	"title": "Opera",
+	"tagline": "Laboratorio artistico e diario multimediale",
+	"url": "https://opera-flame.vercel.app/",
+	"language": "it",
+	"locale": "it_IT",
+	"description": "Laboratorio artistico e diario multimediale: quadri, fotografie, video e appunti di lavorazione, tra opere finite e studi in corso.",
+	"author": {
+		"name": "Opera — Laboratorio d'arte",
+		"email": "mariateresarogani@gmail.com",
+		"url": "https://opera-flame.vercel.app/info/"
+	},
+	"image": "/img/opere/soglia-4.jpg",
+	"footer": {
+		"note": "Archivio in continuo aggiornamento.",
+		"links": [
+			{ "label": "Laboratorio", "url": "/laboratorio/" },
+			{ "label": "Archivio", "url": "/archivio/" },
+			{ "label": "Info e contatti", "url": "/info/" },
+			{ "label": "Feed Atom", "url": "/feed/feed.xml" }
+		]
+	}
+}

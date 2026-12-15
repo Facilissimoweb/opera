@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="robots" content="noindex, nofollow">
 		{% set pageTitle %}{% if title and page.url != "/" %}{{ title }} — {{ metadata.title }}{% else %}{{ metadata.title }} — {{ metadata.tagline }}{% endif %}{% endset %}
 		{% set pageDescription = description or estratto or lead or metadata.description %}
 		<title>{{ pageTitle }}</title>
@@ -15,14 +16,13 @@
 
 		<meta property="og:type" content="{% if categoria %}article{% else %}website{% endif %}">
 		<meta property="og:site_name" content="{{ metadata.title }}">
-		<meta property="og:locale" content="it_IT">
+		<meta property="og:locale" content="{{ metadata.locale }}">
 		<meta property="og:title" content="{{ pageTitle }}">
 		<meta property="og:description" content="{{ pageDescription }}">
 		<meta property="og:url" content="{{ page.url | htmlBaseUrl(metadata.url) }}">
 		<meta property="og:image" content="{{ (immagine or metadata.image) | htmlBaseUrl(metadata.url) }}">
 		<meta name="twitter:card" content="summary_large_image">
 
-		<style>/* Stili del sito */</style>
 		<style>{% include "css/index.css" %}</style>
 		<style>{% getBundle "css" %}</style>
 	</head>
@@ -53,13 +53,12 @@
 			<div class="wrap site-footer-inner">
 				<div class="footer-id">
 					<p class="footer-brand">{{ metadata.title }}</p>
-					<p class="footer-tag">{{ metadata.tagline }}<br>Archivio in continuo aggiornamento.</p>
+					<p class="footer-tag">{{ metadata.tagline }}<br>{{ metadata.footer.note }}</p>
 				</div>
 				<nav class="footer-nav" aria-label="Link utili">
-					<a href="/laboratorio/">Laboratorio</a>
-					<a href="/archivio/">Archivio</a>
-					<a href="/info/">Info e contatti</a>
-					<a href="/feed/feed.xml">Feed Atom</a>
+					{%- for link in metadata.footer.links %}
+					<a href="{{ link.url }}">{{ link.label }}</a>
+					{%- endfor %}
 				</nav>
 				<p class="footer-copy">© {% currentYear %} {{ metadata.author.name }}</p>
 			</div>

@@ -4,7 +4,9 @@ import pluginNavigation from "@11ty/eleventy-navigation";
 
 import pluginFilters from "./_config/filters.js";
 import pluginCollections from "./_config/collections.js";
-import metadata from "./_data/metadata.js";
+import { readFileSync } from "node:fs";
+
+const metadata = JSON.parse(readFileSync(new URL("./_data/metadata.json", import.meta.url), "utf8"));
 
 /** @param {import("@11ty/eleventy").UserConfig} eleventyConfig */
 export default async function(eleventyConfig) {

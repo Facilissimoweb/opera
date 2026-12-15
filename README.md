@@ -16,8 +16,8 @@ npm run build     # build di produzione nella cartella _site/
 | --- | --- |
 | `content/` | Pagine e contenuti in Markdown/Nunjucks (`index.njk`, `laboratorio.njk`, `archivio.njk`, `info.md`, `404.njk`) |
 | `content/opere/` | Un file `.md` per ogni opera, foto, video o nota del diario |
-| `_data/metadata.js` | Nome del sito, descrizione, URL, autore, email, immagine social |
-| `_data/categorie.js` | Categorie del flusso (Quadri, Foto, Video, Diario / Note) e relative descrizioni |
+| `_data/metadata.json` | Nome del sito, descrizione, URL, autore, email, immagine social, testi e link del piè di pagina |
+| `_data/categorie.json` | Categorie del flusso (Quadri, Foto, Video, Diario / Note) e relative descrizioni |
 | `_config/filters.js` | Filtri Nunjucks: date in italiano, filtro per categoria, raggruppamento per anno, embed video |
 | `_config/collections.js` | Collezioni `opere`, `laboratorio`, `evidenza` |
 | `_includes/layouts/` | Layout: `base.njk`, `home.njk`, `page.njk`, `opera.njk` |
@@ -25,6 +25,7 @@ npm run build     # build di produzione nella cartella _site/
 | `css/index.css` | Stili del sito (inclusi inline nella build) |
 | `public/img/opere/` | Immagini delle opere (servite su `/img/opere/...`) |
 | `public/js/site.js` | Filtri, lightbox e caricamento video al clic |
+| `public/robots.txt` | Blocca i motori di ricerca: il sito è privato e non va indicizzato |
 | `vercel.json` | Routing con barra finale, build e cache |
 | `.pages.yml` | Configurazione di Pages CMS: campi modificabili dal browser e cartella immagini |
 
@@ -34,10 +35,16 @@ Il sito si gestisce dal browser con [Pages CMS](https://app.pagescms.org/) (grat
 
 1. Apri <https://app.pagescms.org/> e accedi con GitHub usando l'account che ha accesso al repository `Facilissimoweb/opera`.
 2. Installa l'app GitHub di Pages CMS solo sul repository `Facilissimoweb/opera`.
-3. Apri il progetto: trovi **Opere e note**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Info** e la libreria **Immagini**.
+3. Apri il progetto: trovi **Opere e note**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Archivio**, **Pagina Info**, **Impostazioni sito**, **Categorie** e la libreria **Immagini**.
 4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** e salva. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
 
-Con **Pagina Home** cambi i testi della home senza toccare il codice: sopratitolo, titolo grande, testo di apertura, testi dei due pulsanti, titoli e sopratitoli delle due sezioni e testi e indirizzi dei link. I testi stanno in `content/index.njk`, nella parte tra le due righe `---` (front matter).
+Cosa cambi dalle voci del browser:
+
+- **Pagina Home**: sopratitolo, titolo grande, testo di apertura (anche su più paragrafi), testi dei due pulsanti, titoli e sopratitoli delle due sezioni e testi e indirizzi dei link. I testi stanno in `content/index.njk`, nel front matter.
+- **Pagina Laboratorio**: titolo, sopratitolo, frase di apertura, paragrafo introduttivo e testo quando l'elenco è vuoto (`content/laboratorio.njk`).
+- **Pagina Archivio**: titolo, sopratitolo, frase di apertura e testo quando l'archivio è vuoto (`content/archivio.njk`).
+- **Impostazioni sito**: nome, tagline, descrizione, autore, email, immagine social, riga e link del piè di pagina (`_data/metadata.json`).
+- **Categorie**: nomi, nomi brevi, nomi singolari e descrizioni delle categorie (`_data/categorie.json`).
 
 Solo gli utenti GitHub con accesso in scrittura al repository possono accedere come manager. Non invitare collaboratori se il sito deve restare gestito solo da te. La configurazione dei campi è in [.pages.yml](.pages.yml).
 
@@ -76,7 +83,17 @@ Le immagini attuali in `public/img/opere/` sono segnaposto. Carica le tue foto d
 
 ## Dati personali e contatti
 
-Nome, descrizione ed email di contatto (`mariateresarogani@gmail.com`) sono in `_data/metadata.js`. L'email compare nella pagina Info.
+Nome, descrizione ed email di contatto (`mariateresarogani@gmail.com`) sono in `_data/metadata.json`. L'email compare nella pagina Info.
+
+## Sito privato (non indicizzato)
+
+Il sito non deve comparire nei motori di ricerca. Tre protezioni sono attive:
+
+- `public/robots.txt` chiede a tutti i motori di ricerca di non visitare il sito.
+- Il tag `meta robots` con `noindex, nofollow` è in ogni pagina (`_includes/layouts/base.njk`).
+- `vercel.json` manda l'intestazione `X-Robots-Tag: noindex, nofollow` su ogni risposta.
+
+Per rendere il sito pubblico e indicizzabile, togli queste tre protezioni.
 
 ## Deploy su Vercel
 
