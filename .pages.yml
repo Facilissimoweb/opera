@@ -144,6 +144,18 @@ content:
       - name: pulsante_secondario
         label: Pulsante secondario
         type: string
+      - name: titolo_flusso
+        label: Titolo sezione flusso
+        type: string
+      - name: link_flusso
+        label: Testo del link all'archivio
+        type: string
+      - name: titolo_laboratorio
+        label: Titolo sezione laboratorio
+        type: string
+      - name: link_laboratorio
+        label: Testo del link al laboratorio
+        type: string
 
   - name: info
     label: Pagina Info
