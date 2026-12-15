@@ -21,6 +21,14 @@ export default function(eleventyConfig) {
 			.sort((a, b) => b.date - a.date);
 	});
 
+	// Archivio completo: opere, note e poesie, dalla più recente alla più vecchia
+	eleventyConfig.addCollection("archivio", (collectionApi) => {
+		return [
+			...collectionApi.getFilteredByTag("opera"),
+			...collectionApi.getFilteredByTag("poesia"),
+		].sort((a, b) => b.date - a.date);
+	});
+
 	// Opere scelte per l'apertura della home
 	eleventyConfig.addCollection("evidenza", (collectionApi) => {
 		return collectionApi

@@ -2,7 +2,7 @@
 layout: layouts/page.njk
 title: Archivio
 eyebrow: Catalogo cronologico
-lead: "Tutto ciò che è passato dal laboratorio, anno per anno: opere finite, studi in corso e note. Per filtrare per medium, usa il flusso nella pagina del diario."
+lead: "Tutto ciò che è passato dal laboratorio, anno per anno: opere finite, studi in corso, note e poesie. Per filtrare per medium, usa il flusso nella pagina del diario."
 testo_vuoto: "L'archivio è ancora vuoto. Il primo lavoro arriverà presto."
 eleventyNavigation:
   key: Archivio
@@ -20,10 +20,17 @@ eleventyNavigation:
 		<p class="archive-cat-desc">{{ cat.description }}</p>
 	</article>
 	{% endfor %}
+	<article class="archive-cat">
+		<p class="archive-cat-head">
+			<span class="archive-cat-label">Poesia</span>
+			<span class="archive-cat-count">{{ collections.poesie | length }}</span>
+		</p>
+		<p class="archive-cat-desc">Versi e poesie.</p>
+	</article>
 </section>
 
 <section class="archive" aria-label="Elenco cronologico per anno">
-	{% for gruppo in collections.opere | byYear %}
+	{% for gruppo in collections.archivio | byYear %}
 	<section class="archive-year" aria-labelledby="anno-{{ gruppo.anno }}">
 		<h2 class="archive-year-title" id="anno-{{ gruppo.anno }}">
 			{{ gruppo.anno }}
@@ -34,7 +41,7 @@ eleventyNavigation:
 			{% set d = item.data %}
 			<li class="archive-row">
 				<time class="archive-day" datetime="{{ item.date | htmlDateString }}">{{ item.date | readableDate("d MMM") }}</time>
-				<span class="archive-cat-badge">{{ categorie[d.categoria].shortLabel or categorie[d.categoria].label }}</span>
+				<span class="archive-cat-badge">{% if "poesia" in d.tags %}Poesia{% else %}{{ categorie[d.categoria].shortLabel or categorie[d.categoria].label }}{% endif %}</span>
 				<a class="archive-title" href="{{ item.url }}">
 					{{ d.title }}
 					{% if d.stato == "in corso" %}<span class="status">In corso</span>{% endif %}
@@ -45,7 +52,7 @@ eleventyNavigation:
 	</section>
 	{% endfor %}
 
-	{% if (collections.opere | length) == 0 %}
+	{% if (collections.archivio | length) == 0 %}
 	<p class="empty-state">{{ testo_vuoto }}</p>
 	{% endif %}
 </section>
