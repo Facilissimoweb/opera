@@ -176,12 +176,22 @@ content:
     type: file
     path: content/laboratorio.njk
     fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: eyebrow
+        label: Sopratitolo
+        type: string
       - name: lead
         label: Frase di apertura
         type: text
       - name: testo_laboratorio
         label: Testo sotto la frase di apertura
         type: rich-text
+      - name: testo_vuoto
+        label: Testo quando l'elenco è vuoto
+        type: text
 
   - name: info
     label: Pagina Info

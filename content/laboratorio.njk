@@ -4,6 +4,7 @@ title: Laboratorio
 eyebrow: Processo, studi, appunti
 lead: "Il luogo dove le opere prendono forma: bozzetti, prove di colore, work in progress e note di lavorazione. Qui si vede il metodo, non solo il risultato."
 testo_laboratorio: "Ogni lavoro finito nasce da una serie di passaggi: schizzi, telai preparati, strati di colore, errori e correzioni. Questa sezione raccoglie i materiali di lavoro mentre sono ancora aperti. Le opere completate vivono nel [flusso del diario](/#flusso)."
+testo_vuoto: "Il banco di lavoro è vuoto, per ora. Torna presto."
 eleventyNavigation:
   key: Laboratorio
   order: 2
@@ -21,5 +22,5 @@ eleventyNavigation:
 	{% endfor %}
 </div>
 {% else %}
-<p class="empty-state">Il banco di lavoro è vuoto, per ora. Torna presto.</p>
+<p class="empty-state">{{ testo_vuoto }}</p>
 {% endif %}
