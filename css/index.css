@@ -14,7 +14,8 @@
 	--line: #dcdcdc;
 	--line-strong: #a8a8a8;
 	--accent: #ff0000;
-	--accent-ink: #ff0000;
+	/* Testi piccoli rossi: rosso più scuro quanto basta per un contrasto leggibile su bianco (5,9:1). */
+	--accent-ink: #cc0000;
 	--night: #000000;
 	--on-night: #ffffff;
 
@@ -761,8 +762,7 @@ button {
 	color: var(--ink-soft);
 }
 
-.lab-note a,
-.page-body a {
+.lab-note a {
 	color: var(--accent-ink);
 }
 
@@ -815,7 +815,7 @@ button {
 	font-family: var(--font-display);
 	font-size: var(--step-3);
 	line-height: 1;
-	color: var(--accent-ink);
+	color: var(--accent);
 }
 
 .archive-cat-desc {
