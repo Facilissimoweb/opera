@@ -78,11 +78,11 @@ content:
       - name: immagine
         label: Immagine
         type: image
-        description: "Per quadri, video, audio e note è l'immagine principale o la copertina. Per la categoria Foto puoi lasciarla vuota e caricare le foto nel campo Foto del progetto: la prima foto diventa la copertina."
+        description: "Per quadri, video, audio e note è l'immagine principale o la copertina. Per Foto, Quadri e Video puoi anche lasciarla vuota se carichi la galleria: la prima immagine diventa la copertina."
       - name: immagini
-        label: Foto del progetto (solo categoria Foto)
+        label: Galleria (Foto, Quadri, Video)
         type: image
-        description: "Per la categoria Foto. Carica tutte le foto del progetto fotografico, in ordine: la prima è la copertina nel flusso, le altre compaiono nella galleria della scheda. Trascinale per cambiarne l'ordine."
+        description: "Per Foto, Quadri e Video. Carica più immagini in ordine: per Foto sono tutte le foto del progetto; per Quadri e Video sono le immagini in più. La prima è la copertina nel flusso se il campo Immagine è vuoto; le altre compaiono nella galleria della scheda. Trascinale per cambiarne l'ordine."
         options:
           multiple: true
           unique: true
