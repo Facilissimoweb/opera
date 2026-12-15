@@ -1,0 +1,10 @@
+{% set opere = collections.opere %}
+<div class="stream" data-stream>
+	{% for item in opere %}
+		{% set opera = item %}
+		{% include "partials/opera-card.njk" %}
+	{% endfor %}
+	<p class="stream-empty" data-stream-empty hidden>
+		Nessun lavoro in questo medium, per ora. <a href="/laboratorio/">Guarda cosa bolle in pentola nel laboratorio</a>.
+	</p>
+</div>

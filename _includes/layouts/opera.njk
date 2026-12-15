@@ -1,0 +1,168 @@
+---
+layout: layouts/base.njk
+---
+{% set cat = categorie[categoria] %}
+{% set catLabel = cat.label %}
+{% set annata = page.date | anno %}
+{% set embed = video | videoEmbed %}
+{% set piuRecente = collections.opere | getPreviousCollectionItem %}
+{% set piuVecchio = collections.opere | getNextCollectionItem %}
+
+<article class="opera opera--{{ categoria }}">
+	<div class="wrap">
+		<header class="opera-head">
+			<p class="eyebrow">
+				{% if laboratorio %}
+				<a href="/laboratorio/">Laboratorio</a>
+				<span class="sep" aria-hidden="true">/</span>
+				{{ catLabel }}
+				{% elif categoria == "diario" %}
+				<a href="/#flusso">Diario / Note</a>
+				{% else %}
+				<a href="/#flusso">Diario</a>
+				<span class="sep" aria-hidden="true">/</span>
+				{{ catLabel }}
+				{% endif %}
+			</p>
+			<h1 class="opera-title">{{ title }}</h1>
+			<p class="opera-sub">
+				<time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+				{% if stato == "in corso" %}<span class="status">In corso</span>{% endif %}
+				{% if laboratorio and stato != "in corso" %}<span class="label-lab">Dal laboratorio</span>{% endif %}
+			</p>
+		</header>
+
+		{% if categoria == "diario" %}
+		<div class="nota">
+			{% if immagine %}
+			<figure class="nota-media">
+				<a href="{{ immagine }}" data-lightbox data-caption="{{ title }}" data-meta="Diario / Note · {{ annata }}" data-alt="{{ immagine_alt or title }}" aria-label="Ingrandisci l'immagine di {{ title }}">
+					<img src="{{ immagine }}" alt="{{ immagine_alt or title }}" decoding="async">
+					<span class="zoom-badge" aria-hidden="true">Ingrandisci</span>
+				</a>
+				{% if didascalia %}<figcaption>{{ didascalia }}</figcaption>{% endif %}
+			</figure>
+			{% endif %}
+
+			<div class="prose prose--nota">
+				{{ content | safe }}
+			</div>
+
+			{% if note_processo %}
+			<aside class="process-note">
+				<h2>Nota di processo</h2>
+				<p>{{ note_processo }}</p>
+			</aside>
+			{% endif %}
+
+			{% if tags %}
+			<ul class="tag-list" aria-label="Parole chiave">
+				{% for tag in tags | filterTagList %}<li>{{ tag }}</li>{% endfor %}
+			</ul>
+			{% endif %}
+		</div>
+
+		{% elif categoria == "video" %}
+		<div class="opera-video">
+			{% include "partials/video-facade.njk" %}
+		</div>
+
+		<div class="opera-grid opera-grid--video">
+			<aside class="opera-scheda" aria-label="Scheda dell'opera">
+				<h2 class="scheda-title">Scheda</h2>
+				<dl class="meta-list">
+					<div><dt>Anno</dt><dd>{{ annata }}</dd></div>
+					{% if tecnica %}<div><dt>Tecnica</dt><dd>{{ tecnica }}</dd></div>{% endif %}
+					{% if durata %}<div><dt>Durata</dt><dd>{{ durata }}</dd></div>{% endif %}
+					{% if formato %}<div><dt>Formato</dt><dd>{{ formato }}</dd></div>{% endif %}
+					<div><dt>Stato</dt><dd>{% if stato == "in corso" %}In corso{% else %}Finito{% endif %}</dd></div>
+					<div><dt>Categoria</dt><dd>{{ catLabel }}</dd></div>
+				</dl>
+
+				{% if note_processo %}
+				<div class="process-note">
+					<h2>Note di processo</h2>
+					<p>{{ note_processo }}</p>
+				</div>
+				{% endif %}
+
+				{% if tags %}
+				<ul class="tag-list" aria-label="Parole chiave">
+					{% for tag in tags | filterTagList %}<li>{{ tag }}</li>{% endfor %}
+				</ul>
+				{% endif %}
+			</aside>
+
+			<div class="prose opera-body">
+				{{ content | safe }}
+			</div>
+		</div>
+
+		{% else %}
+		<div class="opera-grid">
+			<figure class="opera-media">
+				{% if immagine %}
+				<a href="{{ immagine }}" class="opera-media-link" data-lightbox data-caption="{{ title }}" data-meta="{{ catLabel }} · {{ annata }}{% if tecnica %} · {{ tecnica }}{% endif %}{% if dimensioni %} · {{ dimensioni }}{% endif %}" data-alt="{{ immagine_alt or title }}" aria-label="Ingrandisci {{ title }}">
+					<img src="{{ immagine }}" alt="{{ immagine_alt or title }}" decoding="async">
+					<span class="zoom-badge" aria-hidden="true">Ingrandisci</span>
+				</a>
+				<figcaption>
+					{{ catLabel }} — <em>{{ title }}</em>, {{ annata }}{% if tecnica %}. {{ tecnica }}{% endif %}{% if dimensioni %}, {{ dimensioni }}{% endif %}.
+				</figcaption>
+				{% else %}
+				<div class="opera-noimg"><span>Immagine in arrivo</span></div>
+				{% endif %}
+			</figure>
+
+			<aside class="opera-scheda" aria-label="Scheda dell'opera">
+				<h2 class="scheda-title">Scheda</h2>
+				<dl class="meta-list">
+					<div><dt>Anno</dt><dd>{{ annata }}</dd></div>
+					{% if tecnica %}<div><dt>Tecnica</dt><dd>{{ tecnica }}</dd></div>{% endif %}
+					{% if dimensioni %}<div><dt>Dimensioni</dt><dd>{{ dimensioni }}</dd></div>{% endif %}
+					<div><dt>Stato</dt><dd>{% if stato == "in corso" %}In corso{% else %}Finito{% endif %}</dd></div>
+					<div><dt>Categoria</dt><dd>{{ catLabel }}</dd></div>
+				</dl>
+
+				{% if note_processo %}
+				<div class="process-note">
+					<h2>Note di processo</h2>
+					<p>{{ note_processo }}</p>
+				</div>
+				{% endif %}
+
+				{% if tags %}
+				<ul class="tag-list" aria-label="Parole chiave">
+					{% for tag in tags | filterTagList %}<li>{{ tag }}</li>{% endfor %}
+				</ul>
+				{% endif %}
+			</aside>
+		</div>
+
+		{% if content %}
+		<div class="prose opera-body opera-body--wide">
+			{{ content | safe }}
+		</div>
+		{% endif %}
+		{% endif %}
+
+		<nav class="opera-pager" aria-label="Altre opere nel flusso">
+			{% if piuRecente %}
+			<a class="pager-link pager-next" href="{{ piuRecente.url }}">
+				<span class="pager-label">Più recente</span>
+				<span class="pager-title">{{ piuRecente.data.title }}</span>
+			</a>
+			{% endif %}
+			{% if piuVecchio %}
+			<a class="pager-link pager-prev" href="{{ piuVecchio.url }}">
+				<span class="pager-label">Più vecchio</span>
+				<span class="pager-title">{{ piuVecchio.data.title }}</span>
+			</a>
+			{% endif %}
+		</nav>
+
+		<p class="back-link">
+			<a class="text-link" href="/#flusso"><span aria-hidden="true">←</span> Torna al flusso</a>
+		</p>
+	</div>
+</article>

@@ -1,43 +1,79 @@
 import { DateTime } from "luxon";
 
+const toDate = (dateObj, zone) =>
+	DateTime.fromJSDate(dateObj, { zone: zone || "utc" }).setLocale("it");
+
+// Estrae l'URL di incorporamento (embed) da un link YouTube o Vimeo.
+// Restituisce una stringa vuota se il link non è riconosciuto.
+function videoEmbed(url) {
+	if (!url || typeof url !== "string") {
+		return "";
+	}
+
+	const youtube = url.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+	if (youtube) {
+		return `https://www.youtube-nocookie.com/embed/${youtube[1]}?rel=0`;
+	}
+
+	const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+	if (vimeo) {
+		return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1`;
+	}
+
+	return "";
+}
+
 export default function(eleventyConfig) {
+	// Date in italiano, es. "20 novembre 2026" oppure "novembre 2026"
 	eleventyConfig.addFilter("readableDate", (dateObj, format, zone) => {
-		// Formatting tokens for Luxon: https://moment.github.io/luxon/#/formatting?id=table-of-tokens
-		return DateTime.fromJSDate(dateObj, { zone: zone || "utc" }).toFormat(format || "dd LLLL yyyy");
+		return toDate(dateObj, zone).toFormat(format || "d MMMM yyyy");
 	});
 
 	eleventyConfig.addFilter("htmlDateString", (dateObj) => {
-		// dateObj input: https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string
-		return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat('yyyy-LL-dd');
+		return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy-LL-dd");
+	});
+
+	eleventyConfig.addFilter("anno", (dateObj) => {
+		return DateTime.fromJSDate(dateObj, { zone: "utc" }).year;
 	});
 
 	// Get the first `n` elements of a collection.
 	eleventyConfig.addFilter("head", (array, n) => {
-		if(!Array.isArray(array) || array.length === 0) {
+		if (!Array.isArray(array) || array.length === 0) {
 			return [];
 		}
-		if( n < 0 ) {
+		if (n < 0) {
 			return array.slice(n);
 		}
-
 		return array.slice(0, n);
 	});
 
-	// Return the smallest number argument
-	eleventyConfig.addFilter("min", (...numbers) => {
-		return Math.min.apply(null, numbers);
+	eleventyConfig.addFilter("getKeys", (target) => Object.keys(target));
+
+	// Tag interni da non mostrare nelle schede
+	eleventyConfig.addFilter("filterTagList", (tags) => {
+		return (tags || []).filter((tag) => ["all", "opera", "posts"].indexOf(tag) === -1);
 	});
 
-	// Return the keys used in an object
-	eleventyConfig.addFilter("getKeys", target => {
-		return Object.keys(target);
+	// Opere di una categoria, nell'ordine della collezione
+	eleventyConfig.addFilter("byCategoria", (items, categoria) => {
+		return (items || []).filter((item) => item.data.categoria === categoria);
 	});
 
-	eleventyConfig.addFilter("filterTagList", function filterTagList(tags) {
-		return (tags || []).filter(tag => ["all", "posts"].indexOf(tag) === -1);
+	// Raggruppa le opere per anno, dal più recente al più vecchio
+	eleventyConfig.addFilter("byYear", (items = []) => {
+		const gruppi = new Map();
+		for (const item of items) {
+			const anno = DateTime.fromJSDate(item.date, { zone: "utc" }).year;
+			if (!gruppi.has(anno)) {
+				gruppi.set(anno, []);
+			}
+			gruppi.get(anno).push(item);
+		}
+		return [...gruppi.entries()]
+			.sort((a, b) => b[0] - a[0])
+			.map(([anno, opere]) => ({ anno, items: opere }));
 	});
 
-	eleventyConfig.addFilter("sortAlphabetically", strings =>
-		(strings || []).sort((b, a) => b.localeCompare(a))
-	);
+	eleventyConfig.addFilter("videoEmbed", videoEmbed);
 };

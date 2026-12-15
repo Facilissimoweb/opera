@@ -1,0 +1,24 @@
+---
+layout: layouts/page.njk
+title: Laboratorio
+eyebrow: Processo, studi, appunti
+lead: "Il luogo dove le opere prendono forma: bozzetti, prove di colore, work in progress e note di lavorazione. Qui si vede il metodo, non solo il risultato."
+eleventyNavigation:
+  key: Laboratorio
+  order: 2
+---
+<section class="lab-note" aria-label="Come funziona il laboratorio">
+	<p>Ogni lavoro finito nasce da una serie di passaggi: schizzi, telai preparati, strati di colore, errori e correzioni. Questa sezione raccoglie i materiali di lavoro mentre sono ancora aperti. Le opere completate vivono nel <a href="/#flusso">flusso del diario</a>.</p>
+</section>
+
+{% set opere = collections.laboratorio %}
+{% if (opere | length) > 0 %}
+<div class="stream stream--lab">
+	{% for item in opere %}
+		{% set opera = item %}
+		{% include "partials/opera-card.njk" %}
+	{% endfor %}
+</div>
+{% else %}
+<p class="empty-state">Il banco di lavoro è vuoto, per ora. Torna presto.</p>
+{% endif %}

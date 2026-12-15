@@ -1,0 +1,46 @@
+{% set d = opera.data %}
+{% set cat = categorie[d.categoria] %}
+{% set catLabel = cat.shortLabel or cat.label %}
+<article class="card card--{{ d.categoria }}" data-categoria="{{ d.categoria }}" data-stato="{{ d.stato or 'finito' }}">
+	<div class="card-media{% if d.categoria == 'video' %} card-media--video{% endif %}{% if not d.immagine %} card-media--text{% endif %}">
+		{% if d.categoria == "video" and d.immagine %}
+		<a href="{{ opera.url }}" class="card-link-media" aria-label="Apri la scheda del video {{ d.title }}">
+			<img src="{{ d.immagine }}" alt="{{ d.immagine_alt or d.title }}" loading="lazy" decoding="async">
+			<span class="play-badge" aria-hidden="true">
+				<svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+			</span>
+		</a>
+		{% elif d.immagine %}
+		<a href="{{ d.immagine }}" class="card-link-media" data-lightbox data-caption="{{ d.title }}" data-meta="{{ catLabel }} · {{ opera.date | anno }}{% if d.tecnica %} · {{ d.tecnica }}{% endif %}{% if d.dimensioni %} · {{ d.dimensioni }}{% endif %}" data-alt="{{ d.immagine_alt or d.title }}" aria-label="Ingrandisci {{ d.title }}">
+			<img src="{{ d.immagine }}" alt="{{ d.immagine_alt or d.title }}" loading="lazy" decoding="async">
+			<span class="zoom-badge" aria-hidden="true">Ingrandisci</span>
+		</a>
+		{% else %}
+		<a href="{{ opera.url }}" class="card-link-media card-text" aria-label="Leggi {{ d.title }}">
+			<span class="card-text-mark" aria-hidden="true">“</span>
+			<span class="card-text-quote">{{ d.estratto }}</span>
+			<span class="card-text-cta" aria-hidden="true">Leggi la nota →</span>
+		</a>
+		{% endif %}
+	</div>
+
+	<div class="card-body">
+		<p class="card-meta">
+			<span class="card-cat">{{ catLabel }}</span>
+			<span class="sep" aria-hidden="true">·</span>
+			<span>{{ opera.date | anno }}</span>
+			{% if d.stato == "in corso" %}<span class="status">In corso</span>{% endif %}
+		</p>
+		<h3 class="card-title"><a href="{{ opera.url }}">{{ d.title }}</a></h3>
+		{% if d.estratto and d.immagine %}
+		<p class="card-excerpt">{{ d.estratto }}</p>
+		{% endif %}
+		{% if d.categoria != "diario" and (d.tecnica or d.dimensioni or d.durata) %}
+		<p class="card-tech">
+			{% if d.tecnica %}{{ d.tecnica }}{% endif %}
+			{% if d.durata %}{% if d.tecnica %} <span class="sep" aria-hidden="true">·</span> {% endif %}{{ d.durata }}{% endif %}
+			{% if d.dimensioni %}{% if d.tecnica or d.durata %} <span class="sep" aria-hidden="true">·</span> {% endif %}{{ d.dimensioni }}{% endif %}
+		</p>
+		{% endif %}
+	</div>
+</article>

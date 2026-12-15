@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+---
+<div class="wrap">
+	<header class="page-head">
+		{% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+		<h1 class="page-title">{{ title }}</h1>
+		{% if lead %}<p class="page-lead">{{ lead }}</p>{% endif %}
+	</header>
+
+	{% if prose %}
+	<div class="prose page-prose">
+		{{ content | safe }}
+	</div>
+	{% else %}
+	<div class="page-body">
+		{{ content | safe }}
+	</div>
+	{% endif %}
+</div>

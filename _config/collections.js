@@ -1,0 +1,24 @@
+export default function(eleventyConfig) {
+	// Tutte le opere e le note, dalla più recente alla più vecchia
+	eleventyConfig.addCollection("opere", (collectionApi) => {
+		return collectionApi
+			.getFilteredByTag("opera")
+			.sort((a, b) => b.date - a.date);
+	});
+
+	// Materiali di laboratorio: studi in corso, bozzetti, note di lavorazione
+	eleventyConfig.addCollection("laboratorio", (collectionApi) => {
+		return collectionApi
+			.getFilteredByTag("opera")
+			.filter((item) => item.data.laboratorio === true)
+			.sort((a, b) => b.date - a.date);
+	});
+
+	// Opere scelte per l'apertura della home
+	eleventyConfig.addCollection("evidenza", (collectionApi) => {
+		return collectionApi
+			.getFilteredByTag("opera")
+			.filter((item) => item.data.in_evidenza === true)
+			.sort((a, b) => b.date - a.date);
+	});
+}

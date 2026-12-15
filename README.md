@@ -1,117 +1,69 @@
-# eleventy-base-blog v9
+# Opera — Laboratorio artistico e diario multimediale
 
-A starter repository showing how to build a blog with the [Eleventy](https://www.11ty.dev/) site generator (using the [v3.0 release](https://github.com/11ty/eleventy/releases/tag/v3.0.0)).
+Sito statico in [Eleventy 3](https://www.11ty.dev/) per un laboratorio artistico e un diario d'arte: quadri, fotografie, video, note di lavorazione e studi in corso nello stesso flusso cronologico. Il sito è pubblicato su Vercel: <https://opera-flame.vercel.app/>.
 
-## Getting Started
+## Comandi
 
-* [Want a more generic/detailed getting started guide?](https://www.11ty.dev/docs/getting-started/)
-
-1. Make a directory and navigate to it:
-
-```
-mkdir my-blog-name
-cd my-blog-name
+```bash
+npm install       # installa le dipendenze
+npm run start     # sviluppo locale con live reload (http://localhost:8080)
+npm run build     # build di produzione nella cartella _site/
 ```
 
-2. Clone this Repository
+## Struttura
 
+| Percorso | Contenuto |
+| --- | --- |
+| `content/` | Pagine e contenuti in Markdown/Nunjucks (`index.njk`, `laboratorio.njk`, `archivio.njk`, `info.md`, `404.njk`) |
+| `content/opere/` | Un file `.md` per ogni opera, foto, video o nota del diario |
+| `_data/metadata.js` | Nome del sito, descrizione, URL, autore, email, immagine social |
+| `_data/categorie.js` | Categorie del flusso (Quadri, Foto, Video, Diario / Note) e relative descrizioni |
+| `_config/filters.js` | Filtri Nunjucks: date in italiano, filtro per categoria, raggruppamento per anno, embed video |
+| `_config/collections.js` | Collezioni `opere`, `laboratorio`, `evidenza` |
+| `_includes/layouts/` | Layout: `base.njk`, `home.njk`, `page.njk`, `opera.njk` |
+| `_includes/partials/` | Partial: scheda nel flusso, filtri, elenco, player video |
+| `css/index.css` | Stili del sito (inclusi inline nella build) |
+| `public/img/opere/` | Immagini delle opere (servite su `/img/opere/...`) |
+| `public/js/site.js` | Filtri, lightbox e caricamento video al clic |
+| `vercel.json` | Routing con barra finale, build e cache |
+
+## Aggiungere un'opera o una nota
+
+Crea un file in `content/opere/`, ad esempio `content/opere/nuovo-dipinto.md`:
+
+```yaml
+---
+title: "Titolo dell'opera"
+date: 2026-12-10            # data di pubblicazione (decide l'ordine nel flusso)
+categoria: quadri           # quadri | foto | video | diario
+stato: finito               # finito | in corso (mostra il badge "In corso")
+laboratorio: false          # true per includerla nella pagina Laboratorio
+in_evidenza: false          # true per usarla come immagine di apertura in home
+estratto: "Una frase di presentazione per le schede e i motori di ricerca."
+tecnica: "Olio su tela"
+dimensioni: "80 × 60 cm"
+immagine: "/img/opere/nuovo-dipinto.jpg"
+immagine_alt: "Descrizione dell'immagine per l'accessibilità."
+note_processo: "Note di lavorazione mostrate nella scheda."
+tags: [olio, studio]
+---
+
+Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 ```
-git clone https://github.com/11ty/eleventy-base-blog.git .
-```
 
-_Optional:_ Review `eleventy.config.js` and `_data/metadata.js` to configure the site’s options and data.
+- **Foto e quadri**: basta `immagine`; si apre nel lightbox al clic.
+- **Video**: aggiungi `video: "https://vimeo.com/ID"` oppure un link YouTube, più `durata`, `formato` e un'immagine di copertina in `immagine`. Il player si carica solo al clic.
+- **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.
+- **Bozze**: aggiungi `draft: true`; in locale è visibile, nella build di produzione viene esclusa.
 
-3. Install dependencies
+## Sostituire le immagini
 
-```
-npm install
-```
+Le immagini attuali in `public/img/opere/` sono segnaposto. Carica le tue foto con lo stesso nome di file indicato nel frontmatter, oppure aggiorna il campo `immagine`. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
 
-4. Run Eleventy
+## Dati personali e contatti
 
-Generate a production-ready build to the `_site` folder:
+Modifica `_data/metadata.js` con nome, email reale e descrizione. L'indirizzo attuale (`studio@opera.example`) è un segnaposto.
 
-```
-npx @11ty/eleventy
-```
+## Deploy su Vercel
 
-Or build and host on a local development server:
-
-```
-npx @11ty/eleventy --serve
-```
-
-Or you can run [debug mode](https://www.11ty.dev/docs/debugging/) to see all the internals.
-
-## Features
-
-- Using [Eleventy v3](https://github.com/11ty/eleventy/releases/tag/v3.0.0) with zero-JavaScript output.
-	- Content is exclusively pre-rendered (this is a static site).
-	- Can easily [deploy to a subfolder without changing any content](https://www.11ty.dev/docs/plugins/html-base/)
-	- All URLs are decoupled from the content’s location on the file system.
-	- Configure templates via the [Eleventy Data Cascade](https://www.11ty.dev/docs/data-cascade/)
-- **Performance focused**: four-hundos Lighthouse score out of the box!
-	- _0 Cumulative Layout Shift_
-	- _0ms Total Blocking Time_
-- Local development live reload provided by [Eleventy Dev Server](https://www.11ty.dev/docs/dev-server/).
-- Content-driven [navigation menu](https://www.11ty.dev/docs/plugins/navigation/)
-- Fully automated [Image optimization](https://www.11ty.dev/docs/plugins/image/)
-	- Zero-JavaScript output.
-	- Support for modern image formats automatically (e.g. AVIF and WebP)
-	- Processes images on-request during `--serve` for speedy local builds.
-	- Prefers `<img>` markup if possible (single image format) but switches automatically to `<picture>` for multiple image formats.
-	- Automated `<picture>` syntax markup with `srcset` and optional `sizes`
-	- Includes `width`/`height` attributes to avoid [content layout shift](https://web.dev/cls/).
-	- Includes `loading="lazy"` for native lazy loading without JavaScript.
-	- Includes [`decoding="async"`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/decoding)
-	- Images can be co-located with blog post files.
-- Per page CSS bundles [via `eleventy-plugin-bundle`](https://github.com/11ty/eleventy-plugin-bundle).
-- Built-in [syntax highlighter](https://www.11ty.dev/docs/plugins/syntaxhighlight/) (zero-JavaScript output).
-- Draft content: use `draft: true` to mark any template as a draft. Drafts are **only** included during `--serve`/`--watch` and are excluded from full builds. This is driven by the `addPreprocessor` configuration API in `eleventy.config.js`. Schema validator will show an error if non-boolean value is set in data cascade.
-- Blog Posts
-	- Automated next/previous links
-	- Accessible deep links to headings
-- Generated Pages
-	- Home, Archive, and About pages.
-	- [Atom feed included (with easy one-line swap to use RSS or JSON)](https://www.11ty.dev/docs/plugins/rss/)
-	- `sitemap.xml`
-	- Zero-maintenance tag pages ([View on the Demo](https://eleventy-base-blog.netlify.app/tags/))
-	- Content not found (404) page
-
-## Demos
-
-- [Netlify](https://eleventy-base-blog.netlify.app/)
-- [Vercel](https://demo-base-blog.11ty.dev/)
-- [Cloudflare Pages](https://eleventy-base-blog-d2a.pages.dev/)
-- [GitHub Pages](https://11ty.github.io/eleventy-base-blog/)
-
-## Deploy this to your own site
-
-Deploy this Eleventy site in just a few clicks on these services:
-
-- Read more about [Deploying an Eleventy project](https://www.11ty.dev/docs/deployment/) to the web.
-- [Deploy this to **Netlify**](https://app.netlify.com/start/deploy?repository=https://github.com/11ty/eleventy-base-blog)
-- [Deploy this to **Vercel**](https://vercel.com/import/project?template=11ty%2Feleventy-base-blog)
-- Deploy this to **Wasmer Edge**: [![Deploy to Wasmer](https://img.shields.io/badge/Deploy%20to-Wasmer-171717?logo=wasmer&logoColor=white)](https://wasmer.io/apps/create?github=11ty%2Feleventy-base-blog)
-- Look in `.github/workflows/gh-pages.yml.sample` for information on [Deploying to **GitHub Pages**](https://www.11ty.dev/docs/deployment/#deploy-an-eleventy-project-to-git-hub-pages).
-- [Try it out on **Stackblitz**](https://stackblitz.com/github/11ty/eleventy-base-blog)
-
-### Implementation Notes
-
-- `content/about/index.md` is an example of a content page.
-- `content/blog/` has the blog posts but really they can live in any directory. They need only the `posts` tag to be included in the blog posts [collection](https://www.11ty.dev/docs/collections/).
-- Use the `eleventyNavigation` key (via the [Eleventy Navigation plugin](https://www.11ty.dev/docs/plugins/navigation/)) in your front matter to add a template to the top level site navigation. This is in use on `content/index.njk` and `content/about/index.md`.
-- Content can be in _any template format_ (blog posts needn’t exclusively be markdown, for example). Configure your project’s supported templates in `eleventy.config.js` -> `templateFormats`.
-- The `public` folder in your input directory will be copied to the output folder (via `addPassthroughCopy` in the `eleventy.config.js` file). This means `./public/css/*` will live at `./_site/css/*` after your build completes.
-- This project uses three [Eleventy Layouts](https://www.11ty.dev/docs/layouts/):
-	- `_includes/layouts/base.njk`: the top level HTML structure
-	- `_includes/layouts/home.njk`: the home page template (wrapped into `base.njk`)
-	- `_includes/layouts/post.njk`: the blog post template (wrapped into `base.njk`)
-- `_includes/postslist.njk` is a Nunjucks include and is a reusable component used to display a list of all the posts. `content/index.njk` has an example of how to use it.
-
-#### Content Security Policy
-
-If your site enforces a [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP) (as public-facing sites should), you have a few choices (pick one):
-
-1. In `base.njk`, remove `<style>{% getBundle "css" %}</style>` and uncomment `<link rel="stylesheet" href="{% getBundleFileUrl "css" %}">`
-2. Configure the server with the CSP directive `style-src: 'unsafe-inline'` (less secure).
+Il progetto è collegato al repository GitHub: ogni push sul branch `main` pubblica in produzione su <https://opera-flame.vercel.app/>. Build: `npm run build`, cartella di output: `_site` (già configurati in `vercel.json`).

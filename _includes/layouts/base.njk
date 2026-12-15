@@ -2,73 +2,85 @@
 <html lang="{{ metadata.language }}">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>{{ title or metadata.title }}</title>
-		<meta name="description" content="{{ description or metadata.description }}">
-		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }}">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		{% set pageTitle %}{% if title and page.url != "/" %}{{ title }} — {{ metadata.title }}{% else %}{{ metadata.title }} — {{ metadata.tagline }}{% endif %}{% endset %}
+		{% set pageDescription = description or estratto or lead or metadata.description %}
+		<title>{{ pageTitle }}</title>
+		<meta name="description" content="{{ pageDescription }}">
+		<meta name="author" content="{{ metadata.author.name }}">
+		<meta name="theme-color" content="#f4f0e9">
+		<link rel="canonical" href="{{ page.url | htmlBaseUrl(metadata.url) }}">
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+		<link rel="alternate" href="/feed/feed.xml" type="application/atom+xml" title="{{ metadata.title }} — Feed Atom">
 
-		{#- Uncomment this if you’d like folks to know that you used Eleventy to build your site!  #}
-		{#- <meta name="generator" content="{{ eleventy.generator }}"> #}
+		<meta property="og:type" content="{% if categoria %}article{% else %}website{% endif %}">
+		<meta property="og:site_name" content="{{ metadata.title }}">
+		<meta property="og:locale" content="it_IT">
+		<meta property="og:title" content="{{ pageTitle }}">
+		<meta property="og:description" content="{{ pageDescription }}">
+		<meta property="og:url" content="{{ page.url | htmlBaseUrl(metadata.url) }}">
+		<meta property="og:image" content="{{ (immagine or metadata.image) | htmlBaseUrl(metadata.url) }}">
+		<meta name="twitter:card" content="summary_large_image">
 
-		{#-
-		Plain-text bundles are provided via the `eleventy-plugin-bundle` plugin:
-		1. CSS:
-			* Add to a per-page bundle using `{% css %}{% endcss %}`
-			* Retrieve bundle content using `{% getBundle "css" %}` or `{% getBundleFileUrl "css" %}`
-		2. Or for JavaScript:
-			* Add to a per-page bundle using `{% js %}{% endjs %}`
-			* Retrieve via `{% getBundle "js" %}` or `{% getBundleFileUrl "js" %}`
-		3. Learn more: https://github.com/11ty/eleventy-plugin-bundle
-		#}
-
-		{#- Add CSS to the bundle #}
-		<style>/* This is an arbitrary CSS string added to the bundle */</style>
-
-		{#- Add the contents of a file to the bundle #}
+		<style>/* Stili del sito */</style>
 		<style>{% include "css/index.css" %}</style>
-
-		{#- Or you can add from node_modules #}
-		{# <style>{% include "node_modules/something.css" %}</style> #}
-
-		{#- Render the CSS bundle using inlined CSS (for the fastest site performance in production) #}
 		<style>{% getBundle "css" %}</style>
-
-		{#- Renders the CSS bundle using a separate file, if you can't set CSP directive style-src: 'unsafe-inline' #}
-		{#- <link rel="stylesheet" href="{% getBundleFileUrl "css" %}"> #}
-
-		{#- Add the heading-anchors web component to the JavaScript bundle #}
-		<script type="module">{% include "node_modules/@zachleat/heading-anchors/heading-anchors.js" %}</script>
 	</head>
 	<body>
-		<a href="#main" id="skip-link" class="visually-hidden">Skip to main content</a>
+		<a href="#main" id="skip-link" class="visually-hidden">Vai al contenuto principale</a>
 
-		<header>
-			<a href="/" class="home-link">{{ metadata.title }}</a>
-
-			{#- Read more about `eleventy-navigation` at https://www.11ty.dev/docs/plugins/navigation/ #}
-			<nav>
-				<h2 class="visually-hidden">Top level navigation menu</h2>
-				<ul class="nav">
-				{%- for entry in collections.all | eleventyNavigation %}
-					<li class="nav-item"><a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
-				{%- endfor %}
-				</ul>
-			</nav>
+		<header class="site-header">
+			<div class="wrap site-header-inner">
+				<a href="/" class="brand" aria-label="{{ metadata.title }} — torna alla pagina iniziale">
+					<span class="brand-name">{{ metadata.title }}</span>
+					<span class="brand-tag">{{ metadata.tagline }}</span>
+				</a>
+				<nav aria-label="Navigazione principale">
+					<ul class="nav">
+					{%- for entry in collections.all | eleventyNavigation %}
+						<li><a href="{{ entry.url }}"{% if entry.url == page.url %} aria-current="page"{% endif %}>{{ entry.title }}</a></li>
+					{%- endfor %}
+					</ul>
+				</nav>
+			</div>
 		</header>
 
-		<main id="main">
-			<heading-anchors>
-				{{ content | safe }}
-			</heading-anchors>
+		<main id="main" class="site-main">
+			{{ content | safe }}
 		</main>
 
-		<footer>
-			<p>
-				<em>Built with <a href="https://www.11ty.dev/">{{ eleventy.generator }}</a></em>
-			</p>
+		<footer class="site-footer">
+			<div class="wrap site-footer-inner">
+				<div class="footer-id">
+					<p class="footer-brand">{{ metadata.title }}</p>
+					<p class="footer-tag">{{ metadata.tagline }}<br>Archivio in continuo aggiornamento.</p>
+				</div>
+				<nav class="footer-nav" aria-label="Link utili">
+					<a href="/laboratorio/">Laboratorio</a>
+					<a href="/archivio/">Archivio</a>
+					<a href="/info/">Info e contatti</a>
+					<a href="/feed/feed.xml">Feed Atom</a>
+				</nav>
+				<p class="footer-copy">© {% currentYear %} {{ metadata.author.name }}</p>
+			</div>
 		</footer>
 
-		<!-- This page `{{ page.url }}` was built on {% currentBuildDate %} -->
-		<script type="module" src="{% getBundleFileUrl "js" %}"></script>
+		<dialog class="lightbox" id="lightbox" aria-label="Vista ingrandita">
+			<div class="lightbox-inner">
+				<button type="button" class="lightbox-close" data-lightbox-close aria-label="Chiudi la vista ingrandita">
+					<span aria-hidden="true">Chiudi</span>
+					<span aria-hidden="true" class="lightbox-x">×</span>
+				</button>
+				<figure class="lightbox-figure">
+					<img data-lightbox-img alt="" decoding="async">
+					<figcaption class="lightbox-caption">
+						<span class="lightbox-title" data-lightbox-caption></span>
+						<span class="lightbox-meta" data-lightbox-meta></span>
+					</figcaption>
+				</figure>
+			</div>
+		</dialog>
+
+		<script src="/js/site.js" defer></script>
 	</body>
 </html>

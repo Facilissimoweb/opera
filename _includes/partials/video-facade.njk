@@ -1,0 +1,23 @@
+{% set embed = video | videoEmbed %}
+<div class="video-frame" data-video-frame>
+	{% if embed %}
+	<a class="video-facade" href="{{ video }}" data-video="{{ embed }}" data-title="{{ title }}" target="_blank" rel="noopener noreferrer">
+		<img src="{{ immagine }}" alt="{{ immagine_alt or title }}" decoding="async">
+		<span class="play-button" aria-hidden="true">
+			<svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+		</span>
+		<span class="video-cta">Guarda il video{% if durata %} <span class="sep" aria-hidden="true">·</span> {{ durata }}{% endif %}</span>
+	</a>
+	{% elif video %}
+	<p class="video-fallback">
+		<a class="btn btn-solid" href="{{ video }}" target="_blank" rel="noopener noreferrer">Apri il video in una nuova scheda</a>
+	</p>
+	{% elif immagine %}
+	<figure class="video-still">
+		<img src="{{ immagine }}" alt="{{ immagine_alt or title }}" decoding="async">
+	</figure>
+	{% endif %}
+</div>
+{% if embed %}
+<p class="video-note">Il player si carica solo dopo il clic: nessun video parte da solo.</p>
+{% endif %}

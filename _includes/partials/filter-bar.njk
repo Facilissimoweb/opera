@@ -1,0 +1,16 @@
+{% set opereTutte = collections.opere %}
+<div class="filter-bar" data-filter-bar>
+	<div class="filter-chips" role="group" aria-label="Filtra per medium">
+		<button type="button" class="chip" data-filter="tutti" data-filter-label="tutti i medium" aria-pressed="true">
+			Tutti <span class="chip-count">{{ opereTutte | length }}</span>
+		</button>
+		{% for key, cat in categorie %}
+		<button type="button" class="chip" data-filter="{{ key }}" data-filter-label="{{ cat.label }}" aria-pressed="false">
+			{{ cat.label }} <span class="chip-count">{{ opereTutte | byCategoria(key) | length }}</span>
+		</button>
+		{% endfor %}
+	</div>
+	<p class="filter-status" data-filter-status aria-live="polite">
+		{{ opereTutte | length }} {% if (opereTutte | length) == 1 %}lavoro{% else %}lavori{% endif %} nel flusso
+	</p>
+</div>
