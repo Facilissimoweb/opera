@@ -18,7 +18,7 @@ npm run build     # build di produzione nella cartella _site/
 | `content/opere/` | Un file `.md` per ogni opera, foto, video o nota del diario |
 | `_data/metadata.json` | Nome del sito, descrizione, URL, autore, email, immagine social, testi e link del piè di pagina |
 | `_data/categorie.json` | Categorie del flusso (Quadri, Foto, Video, Diario / Note) e relative descrizioni |
-| `_config/filters.js` | Filtri Nunjucks: date in italiano, filtro per categoria, raggruppamento per anno, embed video |
+| `_config/filters.js` | Filtri Nunjucks: date in italiano, filtro per categoria, raggruppamento per anno, embed video, Markdown in HTML |
 | `_config/collections.js` | Collezioni `opere`, `laboratorio`, `evidenza` |
 | `_includes/layouts/` | Layout: `base.njk`, `home.njk`, `page.njk`, `opera.njk` |
 | `_includes/partials/` | Partial: scheda nel flusso, filtri, elenco, player video |
@@ -77,9 +77,9 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 - **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.
 - **Bozze**: aggiungi `draft: true`; in locale è visibile, nella build di produzione viene esclusa.
 
-## Sostituire le immagini
+## Caricare o sostituire le immagini
 
-Le immagini attuali in `public/img/opere/` sono segnaposto. Carica le tue foto dal campo **Immagine** di Pages CMS (finiscono in `public/img/opere/`), oppure sostituisci i file mantenendo lo stesso nome. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
+Le immagini delle opere sono in `public/img/opere/`. Per aggiungerne di nuove, caricale dal campo **Immagine** di Pages CMS (finiscono in `public/img/opere/`). Per cambiarne una, sostituisci il file mantenendo lo stesso nome, oppure carica una nuova immagine e aggiorna il campo **Immagine** della scheda. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
 
 ## Dati personali e contatti
 
