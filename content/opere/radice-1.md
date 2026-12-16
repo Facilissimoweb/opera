@@ -71,8 +71,9 @@ note_processo: >-
   somigliasse più a una traccia fragile che a un ritratto compiuto. Lo scarto
   tra quei corpi piccoli e le persone adulte che conosco oggi resta lì,
   incolmabile, proprio dentro i margini e nei vuoti del frame.
-laboratorio: false
-in_evidenza: false
+tags: []
+laboratorio: true
+in_evidenza: true
 draft: false
 ---
 **L'estraneità del corpo bambino:** Quei bambini piccoli, vulnerabili, con le gambe sottili nell'acqua o le scarpette nella sabbia, portano i nomi delle persone adulte che conosco oggi. Eppure non sono più loro, o meglio: non sono più raggiungibili. C'è uno scarto quasi irreale tra l'adulto con la sua storia, il suo peso e le sue difese, e quella creatura minuscola che non sa nulla di ciò che la aspetta.
