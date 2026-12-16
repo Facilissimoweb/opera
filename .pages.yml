@@ -293,6 +293,28 @@ content:
         label: Testo quando l'archivio è vuoto
         type: text
 
+  - name: cerca
+    label: Pagina Cerca
+    type: file
+    path: content/cerca.njk
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: eyebrow
+        label: Sopratitolo
+        type: string
+      - name: lead
+        label: Frase di apertura
+        type: text
+      - name: segnaposto
+        label: Testo suggerimento nella casella
+        type: string
+      - name: testo_vuoto
+        label: Testo quando non ci sono risultati
+        type: text
+
   - name: poesia
     label: Pagina Poesia
     type: file

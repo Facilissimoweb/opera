@@ -1,0 +1,26 @@
+---
+layout: layouts/page.njk
+title: Cerca
+eyebrow: Ricerca
+lead: "Cerca tra opere e poesie per titolo, testo e parole chiave."
+segnaposto: "Per esempio: nebbia, olio, inverno…"
+testo_vuoto: "Nessun risultato. Prova con un'altra parola."
+eleventyNavigation:
+  key: Cerca
+  order: 6
+---
+<form class="search-form" role="search" action="/cerca/" method="get" data-search-form>
+	<label class="search-label" for="cerca-q">Cerca nel sito</label>
+	<div class="search-row">
+		<input class="search-input" id="cerca-q" name="q" type="search" placeholder="{{ segnaposto }}" autocomplete="off" data-search-input>
+		<button class="btn btn-solid" type="submit">Cerca</button>
+	</div>
+</form>
+
+<p class="search-status" data-search-status aria-live="polite"></p>
+<ol class="search-results" data-search-results></ol>
+<p class="empty-state search-empty" data-search-empty hidden>{{ testo_vuoto }}</p>
+
+<noscript>
+	<p class="empty-state">Per usare la ricerca, attiva JavaScript nel browser.</p>
+</noscript>

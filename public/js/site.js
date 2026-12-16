@@ -181,4 +181,161 @@
 		frame.replaceChildren(iframe);
 		iframe.focus();
 	});
+
+	// ---------------------------------------------------------------
+	// 4. Ricerca nel sito (pagina /cerca/)
+	// ---------------------------------------------------------------
+	const searchForm = doc.querySelector("[data-search-form]");
+
+	if (searchForm) {
+		const input = searchForm.querySelector("[data-search-input]");
+		const results = doc.querySelector("[data-search-results]");
+		const status = doc.querySelector("[data-search-status]");
+		const empty = doc.querySelector("[data-search-empty]");
+		let indice = null;
+
+		const normalizza = (s) =>
+			String(s || "")
+				.normalize("NFD")
+				.replace(/[\u0300-\u036f]/g, "")
+				.toLowerCase();
+
+		const paroleDi = (s) =>
+			normalizza(s)
+				.replace(/[^a-z0-9]+/g, " ")
+				.trim()
+				.split(/\s+/)
+				.filter(Boolean);
+
+		const caricaIndice = () => {
+			if (indice) {
+				return Promise.resolve(indice);
+			}
+			return fetch("/cerca-indice.json")
+				.then((risposta) => risposta.json())
+				.then((voci) => {
+					indice = voci.map((voce) => ({
+						...voce,
+						_cerca: {
+							titolo: normalizza(voce.title),
+							tags: normalizza((voce.tags || []).join(" ")),
+							testo: normalizza(`${voce.estratto || ""} ${voce.testo || ""}`),
+						},
+					}));
+					return indice;
+				});
+		};
+
+		const mostraRisultati = (voci, query) => {
+			if (!results) {
+				return;
+			}
+			results.replaceChildren();
+
+			const q = query.trim();
+			if (!q) {
+				if (status) status.textContent = "Scrivi una parola per cercare.";
+				if (empty) empty.hidden = true;
+				return;
+			}
+
+			if (status) {
+				status.textContent = voci.length === 1 ? `1 risultato per «${q}»` : `${voci.length} risultati per «${q}»`;
+			}
+			if (empty) empty.hidden = voci.length !== 0;
+
+			for (const voce of voci) {
+				const li = doc.createElement("li");
+				li.className = "search-result";
+
+				const meta = doc.createElement("p");
+				meta.className = "search-result-meta";
+				const cat = doc.createElement("span");
+				cat.className = "search-result-cat";
+				cat.textContent = voce.categoria || "";
+				meta.append(cat, ` · ${voce.anno}`);
+
+				const titolo = doc.createElement("h2");
+				titolo.className = "search-result-title";
+				const link = doc.createElement("a");
+				link.href = voce.url;
+				link.textContent = voce.title;
+				titolo.append(link);
+
+				const testo = voce.estratto || voce.testo || "";
+				const estratto = doc.createElement("p");
+				estratto.className = "search-result-excerpt";
+				estratto.textContent = testo.length > 170 ? `${testo.slice(0, 167).trimEnd()}…` : testo;
+
+				li.append(meta, titolo, estratto);
+				results.append(li);
+			}
+		};
+
+		const cerca = (query) => {
+			const parole = paroleDi(query);
+			if (!parole.length) {
+				mostraRisultati([], query);
+				return Promise.resolve();
+			}
+
+			return caricaIndice()
+				.then((voci) => {
+					const trovati = [];
+					for (const voce of voci) {
+						let punteggio = 0;
+						let ok = true;
+						for (const parola of parole) {
+							if (voce._cerca.titolo.includes(parola)) punteggio += 4;
+							else if (voce._cerca.tags.includes(parola)) punteggio += 3;
+							else if (voce._cerca.testo.includes(parola)) punteggio += 1;
+							else {
+								ok = false;
+								break;
+							}
+						}
+						if (ok) trovati.push({ voce, punteggio });
+					}
+					trovati.sort((a, b) => b.punteggio - a.punteggio);
+					mostraRisultati(trovati.map((t) => t.voce), query);
+				})
+				.catch(() => {
+					if (status) status.textContent = "Ricerca non disponibile, per ora.";
+				});
+		};
+
+		const aggiornaIndirizzo = (query) => {
+			const url = new URL(window.location.href);
+			if (query.trim()) url.searchParams.set("q", query.trim());
+			else url.searchParams.delete("q");
+			window.history.replaceState({}, "", url);
+		};
+
+		let attesa;
+		if (input) {
+			input.addEventListener("input", () => {
+				window.clearTimeout(attesa);
+				attesa = window.setTimeout(() => {
+					cerca(input.value);
+					aggiornaIndirizzo(input.value);
+				}, 180);
+			});
+		}
+
+		searchForm.addEventListener("submit", (event) => {
+			event.preventDefault();
+			if (input) {
+				cerca(input.value);
+				aggiornaIndirizzo(input.value);
+			}
+		});
+
+		const iniziale = new URLSearchParams(window.location.search).get("q");
+		if (iniziale && input) {
+			input.value = iniziale;
+			cerca(iniziale);
+		} else {
+			caricaIndice().catch(() => {});
+		}
+	}
 })();

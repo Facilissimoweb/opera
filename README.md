@@ -14,7 +14,7 @@ npm run build     # build di produzione nella cartella _site/
 
 | Percorso | Contenuto |
 | --- | --- |
-| `content/` | Pagine e contenuti in Markdown/Nunjucks (`index.njk`, `laboratorio.njk`, `archivio.njk`, `info.md`, `404.njk`) |
+| `content/` | Pagine e contenuti in Markdown/Nunjucks (`index.njk`, `laboratorio.njk`, `archivio.njk`, `cerca.njk`, `info.md`, `404.njk`) |
 | `content/opere/` | Un file `.md` per ogni opera, foto, video o nota del diario |
 | `content/poesie/` | Un file `.md` per ogni poesia (sezione Poesia, pagina `/poesia/`) |
 | `_data/metadata.json` | Nome del sito, descrizione, URL, autore, email, immagine social, testi e link del piè di pagina |
@@ -26,7 +26,7 @@ npm run build     # build di produzione nella cartella _site/
 | `css/index.css` | Stili del sito (inclusi inline nella build) |
 | `public/img/opere/` | Immagini delle opere (servite su `/img/opere/...`) |
 | `public/audio/` | File audio delle opere (serviti su `/audio/...`) |
-| `public/js/site.js` | Filtri, lightbox e caricamento video al clic |
+| `public/js/site.js` | Filtri, lightbox, caricamento video al clic e ricerca |
 | `public/robots.txt` | Blocca i motori di ricerca: il sito è privato e non va indicizzato |
 | `vercel.json` | Routing con barra finale, build e cache |
 | `.pages.yml` | Configurazione di Pages CMS: campi modificabili dal browser e cartella immagini |
@@ -37,7 +37,7 @@ Il sito si gestisce dal browser con [Pages CMS](https://app.pagescms.org/) (grat
 
 1. Apri <https://app.pagescms.org/> e accedi con GitHub usando l'account che ha accesso al repository `Facilissimoweb/opera`.
 2. Installa l'app GitHub di Pages CMS solo sul repository `Facilissimoweb/opera`.
-3. Apri il progetto: trovi **Opere e note**, **Poesie**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Archivio**, **Pagina Poesia**, **Pagina Info**, **Impostazioni sito**, **Categorie** e le librerie **Immagini** e **Audio**.
+3. Apri il progetto: trovi **Opere e note**, **Poesie**, **Pagina Home**, **Pagina Laboratorio**, **Pagina Archivio**, **Pagina Poesia**, **Pagina Cerca**, **Pagina Info**, **Impostazioni sito**, **Categorie** e le librerie **Immagini** e **Audio**.
 4. Per pubblicare un lavoro scegli **Opere e note → New entry**, compila i campi, carica l'immagine nel campo **Immagine** (e il file nel campo **File audio** se la categoria è Audio) e salva. Per una poesia scegli **Poesie → New entry** e incolla il testo nel campo **Poesia**. Ogni salvataggio crea un commit su `main`; Vercel ricostruisce il sito in circa un minuto.
 
 Cosa cambi dalle voci del browser:
@@ -46,6 +46,7 @@ Cosa cambi dalle voci del browser:
 - **Pagina Laboratorio**: titolo, sopratitolo, frase di apertura, paragrafo introduttivo e testo quando l'elenco è vuoto (`content/laboratorio.njk`).
 - **Pagina Archivio**: titolo, sopratitolo, frase di apertura e testo quando l'archivio è vuoto (`content/archivio.njk`).
 - **Pagina Poesia**: titolo, sopratitolo, frase di apertura e testo quando non ci sono poesie (`content/poesia.njk`).
+- **Pagina Cerca**: titolo, sopratitolo, frase di apertura, testo suggerimento nella casella e testo quando non ci sono risultati (`content/cerca.njk`).
 - **Poesie**: titolo, data, testo della poesia, nota facoltativa, opere collegate e bozza (`content/poesie/`). Gli a capo restano com'è scritti; una riga vuota separa le strofe. Ogni poesia compare anche nel flusso della home, con il filtro **Poesia**, e nell'archivio.
 - **Impostazioni sito**: nome, tagline, descrizione, autore, email, immagine social, riga e link del piè di pagina (`_data/metadata.json`).
 - **Categorie**: nomi, nomi brevi, nomi singolari e descrizioni delle categorie, compresa Poesia (`_data/categorie.json`).
@@ -87,6 +88,12 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 - **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.
 - **Opere collegate**: in Pages CMS scegli le opere dal campo **Opere collegate**: si apre l'elenco delle opere esistenti e cerchi per titolo. Ogni opera scelta diventa un link nella scheda, con categoria e anno. Un'opera non può collegarsi a se stessa. Pages CMS salva il percorso del file (per esempio `content/opere/soglia-n-4.md`); da file puoi scrivere `collegati: ["content/opere/soglia-n-4.md"]`. Funzionano ancora anche i titoli scritti a mano e gli indirizzi come `/poesia/` o un link completo. Un collegamento che non corrisponde a nessuna opera viene saltato e segnalato nel momento della build. Anche le poesie hanno il campo **Opere collegate**: scegli le opere dallo stesso elenco e compaiono come link sotto la poesia. Se un'opera (o una poesia) sceglie un'altra opera, nella scheda dell'opera scelta compare il blocco **Citata da** con i link a chi la cita.
 - **Bozze**: aggiungi `draft: true`; in locale è visibile, nella build di produzione viene esclusa.
+
+## Ricerca nel sito
+
+La pagina `/cerca/` (voce **Cerca** nel menu) trova opere e poesie per titolo, testo e parole chiave. Le parole si cercano in tutte le schede del flusso: titolo, frase di presentazione, testo esteso, note di processo, testo della poesia e parole chiave. Maiuscole e accenti non contano. I risultati mostrano titolo, categoria, anno e un estratto; si apre la scheda con un clic.
+
+La ricerca funziona nel browser, senza servizi esterni. A ogni build il file `content/cerca-indice.11ty.js` crea `/cerca-indice.json` con tutte le opere e le poesie. Non devi fare nulla: quando aggiungi o modifichi un contenuto, la ricerca si aggiorna da sola.
 
 ## Aggiungere una poesia (da file)
 
