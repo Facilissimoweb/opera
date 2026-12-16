@@ -33,8 +33,8 @@ tags:
   - paesaggio interiore
   - sospensione
   - tempo
-laboratorio: true
-in_evidenza: true
+laboratorio: false
+in_evidenza: false
 draft: false
 ---
 In questi scatti guardo luoghi e interni attraversati ogni giorno, ma scelgo di non restituirli in modo nitido o diretto. Mi interessa ciò che si interpone tra me e quello che osservo: la penombra di una cucina d’inverno dove gli oggetti sembrano immobili e silenziosi, il vetro bagnato attraverso cui gli alberi e il paesaggio sfumano nel movimento, o una luce alterata che trasforma un’architettura verticale in una presenza quasi irreale.
