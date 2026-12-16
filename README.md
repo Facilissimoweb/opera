@@ -126,6 +126,8 @@ Da file basta il campo `audio: "/audio/nome-file.mp3"` con `categoria: audio`. `
 
 Le immagini delle opere sono in `public/img/opere/`. Per aggiungerne di nuove, caricale dal campo **Immagine** o dal campo **Galleria** di Pages CMS (finiscono in `public/img/opere/`). Per cambiarne una, sostituisci il file mantenendo lo stesso nome, oppure carica una nuova immagine e aggiorna il campo **Immagine** o **Galleria** della scheda. Formati ammessi per il caricamento: JPG, JPEG, JPE, JFIF, PNG, WebP, GIF, AVIF e BMP. JFIF è una variante di JPEG: il browser la mostra come una normale foto. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
 
+Per rinominare un'immagine nella libreria **Immagini** di Pages CMS, scrivi il nuovo nome con l'estensione finale (per esempio `nuovo-nome.jpg` o `nuovo-nome.jfif`). Senza estensione Pages CMS dà errore. Dopo la rinomina, riapri le schede che usano quella immagine e sceglila di nuovo: Pages CMS non aggiorna i collegamenti da solo. Le cartelle non si possono rinominare.
+
 ## Dati personali e contatti
 
 Nome, descrizione ed email di contatto (`mariateresarogani@gmail.com`) sono in `_data/metadata.json`. L'email compare nella pagina Info.
