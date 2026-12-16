@@ -1,6 +1,6 @@
 ---
 title: Bianco e Nero in inverno
-date: 2026-12-16
+date: 2017-01-06
 categoria: foto
 stato: finito
 estratto: >-
