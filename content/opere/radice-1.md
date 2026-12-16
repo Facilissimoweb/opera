@@ -58,7 +58,7 @@ tecnica: >-
   editoriale, converrebbe uniformare la gestione dei negativi (decidendo se
   mantenerli come scelta espressiva o convertirli in positivo) e bilanciare il
   bianco del margine.
-dimensioni: "15 x 15 cm. "
+dimensioni: 15 x 15 cm.
 note_processo: >-
   In questo lavoro ho guardato all'infanzia dei miei parenti non come a un
   archivio da ricomporre per intero, ma come a qualcosa di inaccessibile: un
