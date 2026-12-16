@@ -124,7 +124,7 @@ Da file basta il campo `audio: "/audio/nome-file.mp3"` con `categoria: audio`. `
 
 ## Caricare o sostituire le immagini
 
-Le immagini delle opere sono in `public/img/opere/`. Per aggiungerne di nuove, caricale dal campo **Immagine** o dal campo **Galleria** di Pages CMS (finiscono in `public/img/opere/`). Per cambiarne una, sostituisci il file mantenendo lo stesso nome, oppure carica una nuova immagine e aggiorna il campo **Immagine** o **Galleria** della scheda. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
+Le immagini delle opere sono in `public/img/opere/`. Per aggiungerne di nuove, caricale dal campo **Immagine** o dal campo **Galleria** di Pages CMS (finiscono in `public/img/opere/`). Per cambiarne una, sostituisci il file mantenendo lo stesso nome, oppure carica una nuova immagine e aggiorna il campo **Immagine** o **Galleria** della scheda. Formati ammessi per il caricamento: JPG, JPEG, JPE, JFIF, PNG, WebP, GIF, AVIF e BMP. JFIF è una variante di JPEG: il browser la mostra come una normale foto. Formati consigliati: JPG o WebP, lato lungo 1200–1600 px.
 
 ## Dati personali e contatti
 

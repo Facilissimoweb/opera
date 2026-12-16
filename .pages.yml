@@ -7,7 +7,7 @@ media:
     label: Immagini
     input: public/img/opere
     output: /img/opere
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, jpe, jfif, png, webp, gif, avif, bmp]
     rename: safe
     maxsize: 10MB
   - name: audio
