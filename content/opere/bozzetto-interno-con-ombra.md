@@ -4,6 +4,7 @@ date: 2026-12-16
 categoria: diario
 stato: finito
 estratto: Riflessioni mattutine, nebbia e pipistrelli.
+immagine: /img/opere/diogene08.webp
 immagini: []
 immagine_alt: La nebbia di oggi
 note_processo: >-
