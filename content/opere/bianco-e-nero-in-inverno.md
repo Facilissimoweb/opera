@@ -1,5 +1,5 @@
 ---
-title: Bianco e Nero in inverno
+title: Attraverso
 date: 2017-01-06
 categoria: foto
 stato: finito
