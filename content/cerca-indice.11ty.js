@@ -16,6 +16,12 @@ const stripHtml = (html) =>
 
 const TAG_INTERNI = ["all", "opera", "poesia", "posts"];
 
+// Accorcia un testo per l'anteprima del risultato (circa 170 caratteri).
+const accorcia = (testo, max = 170) => {
+	const t = String(testo || "").trim();
+	return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
+};
+
 export default class CercaIndice {
 	data() {
 		return {
@@ -38,16 +44,23 @@ export default class CercaIndice {
 				.filter(Boolean);
 
 			const corpo = isPoesia ? testoPoesia : stripHtml(item.templateContent);
-			const testo = [d.estratto, corpo, isPoesia ? "" : d.note_processo].filter(Boolean).join(" ");
+			const testo = stripHtml([d.estratto, corpo, isPoesia ? "" : d.note_processo].filter(Boolean).join(" "));
+
+			// Se manca la frase di presentazione, il risultato mostra l'inizio del testo.
+			const estratto = isPoesia
+				? righePoesia.slice(0, 3).join(" · ")
+				: d.estratto
+					? accorcia(d.estratto)
+					: accorcia(corpo);
 
 			return {
 				url: item.url,
 				title: d.title,
 				categoria: cat ? cat.label : d.categoria,
 				anno: new Date(item.date).getUTCFullYear(),
-				estratto: isPoesia ? righePoesia.slice(0, 3).join(" · ") : d.estratto || "",
+				estratto,
 				tags,
-				testo: stripHtml(testo),
+				testo,
 			};
 		});
 

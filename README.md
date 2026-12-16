@@ -91,7 +91,7 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 
 ## Ricerca nel sito
 
-La pagina `/cerca/` (voce **Cerca** nel menu) trova opere e poesie per titolo, testo e parole chiave. Le parole si cercano in tutte le schede del flusso: titolo, frase di presentazione, testo esteso, note di processo, testo della poesia e parole chiave. Maiuscole e accenti non contano. I risultati mostrano titolo, categoria, anno e un estratto; si apre la scheda con un clic.
+La pagina `/cerca/` (voce **Cerca** nel menu) trova opere e poesie per titolo, testo e parole chiave. Le parole si cercano in tutte le schede del flusso: titolo, frase di presentazione, testo esteso, note di processo, testo della poesia e parole chiave. Maiuscole e accenti non contano. I risultati mostrano titolo, categoria, anno e un estratto; si apre la scheda con un clic. Se una voce non ha la frase di presentazione, l'estratto mostra l'inizio del testo (fino a circa 170 caratteri).
 
 La ricerca funziona nel browser, senza servizi esterni. A ogni build il file `content/cerca-indice.11ty.js` crea `/cerca-indice.json` con tutte le opere e le poesie. Non devi fare nulla: quando aggiungi o modifichi un contenuto, la ricerca si aggiorna da sola.
 
