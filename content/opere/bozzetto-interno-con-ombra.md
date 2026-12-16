@@ -16,7 +16,7 @@ tags:
   - ombra
   - cinismo
   - dentro
-laboratorio: true
+laboratorio: false
 in_evidenza: true
 draft: false
 ---
