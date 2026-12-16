@@ -4,12 +4,14 @@ date: 2026-12-16
 categoria: diario
 stato: finito
 estratto: Riflessioni mattutine, nebbia e pipistrelli.
-immagine: /img/opere/diogene08.webp
+immagine: /img/opere/diogenes-drawing-villa-albani.jpg
 immagini: []
-immagine_alt: La nebbia di oggi
-note_processo: >-
-  Matita 4B e carboncino su carta ruvida. Le scale di grigi a margine servono a
-  fissare i rapporti di valore prima di passare al colore.
+immagine_alt: >-
+  Il disegno riprende un'incisione storica legata a un bassorilievo di Villa
+  Albani (diventata nota anche attraverso i Monumenti inediti di Johann Joachim
+  Winckelmann): Diogene è ritratto con il bastone e il mantello, in una postura
+  che sottolinea l'autarchia e il rifiuto delle convenzioni sociali.
+note_processo: ""
 tags:
   - bozzetti
   - disegno
