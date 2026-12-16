@@ -13,9 +13,9 @@ immagine_alt: >-
   che sottolinea l'autarchia e il rifiuto delle convenzioni sociali.
 note_processo: ""
 tags:
-  - bozzetti
-  - disegno
   - ombra
+  - cinismo
+  - dentro
 laboratorio: true
 in_evidenza: true
 draft: false
