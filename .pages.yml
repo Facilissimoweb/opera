@@ -480,6 +480,22 @@ content:
           - name: description
             label: Descrizione
             type: text
+      - name: poesia
+        label: Poesia
+        type: object
+        fields:
+          - name: label
+            label: Nome
+            type: string
+          - name: shortLabel
+            label: Nome breve (facoltativo)
+            type: string
+          - name: singular
+            label: Nome singolare
+            type: string
+          - name: description
+            label: Descrizione
+            type: text
 
 settings:
   content:

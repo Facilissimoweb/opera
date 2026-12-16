@@ -11,7 +11,7 @@ eleventyNavigation:
 <section class="archive-cats" aria-labelledby="cats-title">
 	<h2 class="visually-hidden" id="cats-title">Per medium</h2>
 	{% for key, cat in categorie %}
-	{% set lista = collections.opere | byCategoria(key) %}
+	{% set lista = collections.archivio | byCategoria(key) %}
 	<a class="archive-cat" href="/?cat={{ key }}#flusso">
 		<span class="archive-cat-head">
 			<span class="archive-cat-label">{{ cat.label }}</span>
@@ -20,13 +20,6 @@ eleventyNavigation:
 		<span class="archive-cat-desc">{{ cat.description }}</span>
 	</a>
 	{% endfor %}
-	<a class="archive-cat" href="/poesia/">
-		<span class="archive-cat-head">
-			<span class="archive-cat-label">Poesia</span>
-			<span class="archive-cat-count">{{ collections.poesie | length }}</span>
-		</span>
-		<span class="archive-cat-desc">Versi e poesie.</span>
-	</a>
 </section>
 
 <section class="archive" aria-label="Elenco cronologico per anno">

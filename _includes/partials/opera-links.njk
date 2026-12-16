@@ -1,8 +1,8 @@
-{% if collegamenti | length %}
-<section class="opera-links" aria-label="Opere collegate">
-	<h2 class="opera-links-title">Opere collegate</h2>
+{% if links | length %}
+<section class="opera-links" aria-label="{{ linksTitle }}">
+	<h2 class="opera-links-title">{{ linksTitle }}</h2>
 	<ul class="opera-links-list">
-		{% for link in collegamenti %}
+		{% for link in links %}
 		<li>
 			<a href="{{ link.url }}">
 				<span class="opera-links-name">{{ link.title }}</span>

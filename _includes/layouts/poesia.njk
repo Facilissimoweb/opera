@@ -19,6 +19,8 @@ layout: layouts/base.njk
 	<p class="poem-note">{{ nota }}</p>
 	{% endif %}
 
+	{% set links = collegamenti %}
+	{% set linksTitle = "Opere collegate" %}
 	{% include "partials/opera-links.njk" %}
 
 	<p class="poem-back"><a href="/poesia/">← Tutte le poesie</a></p>

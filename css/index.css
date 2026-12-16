@@ -810,6 +810,10 @@ button {
 	overflow-wrap: anywhere;
 }
 
+.card--poesia .card-text-quote {
+	white-space: pre-line;
+}
+
 .card-text-cta {
 	font-size: var(--step--2);
 	text-transform: uppercase;
@@ -1350,6 +1354,10 @@ button {
 	margin-top: clamp(2.5rem, 6vw, 4rem);
 	padding-top: 1.25rem;
 	border-top: 1px solid var(--line);
+}
+
+.opera-links + .opera-links {
+	margin-top: 1.5rem;
 }
 
 .opera-links-title {

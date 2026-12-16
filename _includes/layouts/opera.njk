@@ -6,6 +6,8 @@ layout: layouts/base.njk
 {% set annata = page.date | anno %}
 {% set embed = video | videoEmbed %}
 {% set collegamenti = collegati | collegatiOpere(collections.opere, page.url, categorie) %}
+{% set corrente = { url: page.url, inputPath: page.inputPath, title: title, fileSlug: page.fileSlug } %}
+{% set citazioni = collections.flusso | citataDa(corrente, categorie) %}
 {% set piuRecente = collections.opere | getPreviousCollectionItem %}
 {% set piuVecchio = collections.opere | getNextCollectionItem %}
 
@@ -157,6 +159,12 @@ layout: layouts/base.njk
 		{% endif %}
 		{% endif %}
 
+		{% set links = collegamenti %}
+		{% set linksTitle = "Opere collegate" %}
+		{% include "partials/opera-links.njk" %}
+
+		{% set links = citazioni %}
+		{% set linksTitle = "Citata da" %}
 		{% include "partials/opera-links.njk" %}
 
 		<nav class="opera-pager" aria-label="Altre opere nel flusso">

@@ -90,11 +90,11 @@ export default function(eleventyConfig) {
 			.replace(/[^a-z0-9]+/g, " ")
 			.trim();
 
-	eleventyConfig.addFilter("collegatiOpere", (list, items, currentUrl, categorie) => {
-		const voci = Array.isArray(list) ? list : list ? [list] : [];
+	const pulisciPercorso = (p) => String(p || "").replace(/\\/g, "/").replace(/^\.\//, "").trim();
+
+	const mappaOpere = (items) => {
 		const perTitolo = new Map();
 		const perPercorso = new Map();
-		const pulisciPercorso = (p) => String(p || "").replace(/\\/g, "/").replace(/^\.\//, "").trim();
 		for (const item of items || []) {
 			const titolo = normalizza(item.data.title);
 			const slug = normalizza(item.fileSlug);
@@ -103,6 +103,25 @@ export default function(eleventyConfig) {
 			const percorso = pulisciPercorso(item.inputPath);
 			if (percorso) perPercorso.set(percorso.toLowerCase(), item);
 		}
+		return { perTitolo, perPercorso };
+	};
+
+	const voceCollega = (voce, target) => {
+		const testo = String(voce || "").trim();
+		if (!testo) return false;
+		if (/^(\/|https?:\/\/)/.test(testo)) {
+			return testo === target.url;
+		}
+		return (
+			pulisciPercorso(testo).toLowerCase() === pulisciPercorso(target.inputPath).toLowerCase() ||
+			normalizza(testo) === normalizza(target.title) ||
+			normalizza(testo) === normalizza(target.fileSlug)
+		);
+	};
+
+	eleventyConfig.addFilter("collegatiOpere", (list, items, currentUrl, categorie) => {
+		const voci = Array.isArray(list) ? list : list ? [list] : [];
+		const { perTitolo, perPercorso } = mappaOpere(items);
 
 		const risultati = [];
 		for (const voce of voci) {
@@ -133,6 +152,42 @@ export default function(eleventyConfig) {
 			});
 		}
 		return risultati;
+	});
+
+	// «Citata da»: schede (opere e poesie) che hanno scelto questa opera
+	eleventyConfig.addFilter("citataDa", (tutte, target, categorie) => {
+		const risultati = [];
+		for (const fonte of tutte || []) {
+			if (!target || fonte.url === target.url) continue;
+			const voci = Array.isArray(fonte.data.collegati)
+				? fonte.data.collegati
+				: fonte.data.collegati
+					? [fonte.data.collegati]
+					: [];
+			if (!voci.some((voce) => voceCollega(voce, target))) continue;
+
+			const cat = categorie && categorie[fonte.data.categoria];
+			const anno = DateTime.fromJSDate(fonte.date, { zone: "utc" }).year;
+			risultati.push({
+				url: fonte.url,
+				title: fonte.data.title,
+				meta: [cat ? cat.label : fonte.data.categoria, anno].filter(Boolean).join(" · "),
+			});
+		}
+		return risultati;
+	});
+
+	// Prime righe non vuote di una poesia, per l'anteprima nella scheda del flusso
+	eleventyConfig.addFilter("primeRighe", (text, n = 3) => {
+		if (!text) {
+			return "";
+		}
+		return String(text)
+			.split(/\r?\n/)
+			.map((riga) => riga.trim())
+			.filter(Boolean)
+			.slice(0, n)
+			.join("\n");
 	});
 
 	// Testo di una poesia: conserva gli a capo, strofe separate da riga vuota

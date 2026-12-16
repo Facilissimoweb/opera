@@ -3,6 +3,9 @@
 {% set catLabel = cat.shortLabel or cat.label %}
 {% set isVideo = d.categoria == "video" %}
 {% set isAudio = d.categoria == "audio" %}
+{% set isPoesia = d.categoria == "poesia" %}
+{% set testoCard = d.estratto %}
+{% if isPoesia %}{% set testoCard = d.testo | primeRighe(3) %}{% endif %}
 <article class="card card--{{ d.categoria }}" data-categoria="{{ d.categoria }}" data-stato="{{ d.stato or 'finito' }}">
 	<div class="card-media{% if isVideo %} card-media--video{% endif %}{% if not d.immagine %} card-media--text{% endif %}">
 		{% if (isVideo or isAudio) and d.immagine %}
@@ -24,8 +27,8 @@
 		{% else %}
 		<a href="{{ opera.url }}" class="card-link-media card-text" aria-label="{% if isAudio %}Ascolta{% else %}Leggi{% endif %} {{ d.title }}">
 			<span class="card-text-mark" aria-hidden="true">{% if isAudio %}♪{% else %}“{% endif %}</span>
-			<span class="card-text-quote">{{ d.estratto }}</span>
-			<span class="card-text-cta" aria-hidden="true">{% if isAudio %}Ascolta →{% else %}Leggi la nota →{% endif %}</span>
+			<span class="card-text-quote">{{ testoCard }}</span>
+			<span class="card-text-cta" aria-hidden="true">{% if isAudio %}Ascolta →{% elif isPoesia %}Leggi la poesia →{% else %}Leggi la nota →{% endif %}</span>
 		</a>
 		{% endif %}
 	</div>

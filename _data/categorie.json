@@ -24,5 +24,10 @@
 		"shortLabel": "Diario",
 		"singular": "Nota",
 		"description": "Appunti di lavorazione, riflessioni e note tecniche."
+	},
+	"poesia": {
+		"label": "Poesia",
+		"singular": "Poesia",
+		"description": "Versi e poesie."
 	}
 }
