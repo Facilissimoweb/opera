@@ -31,33 +31,11 @@ immagine_alt: >-
   continuità: c'è un prima remoto, separato da decenni di vita, che mi guarda da
   dietro un vetro opaco.
 tecnica: >-
-  1. Analisi tecnicaLe cinque immagini sono collage digitali su sfondo bianco
-  che accostano frammenti fotografici eterogenei, con un’alternanza marcata tra
-  stampe in positivo (dai toni caldi/seppia o neutri sbiaditi) e immagini con
-  inversione tonale/negativo (con tonalità bluastre o grigio-argento, tipiche
-  della scansione o dell'elaborazione di negativi non invertiti o trattati).  
   Supporto, formato e scansione: Si tratta di ritagli e inquadrature parziali —
   spesso tagliate all’altezza del busto, delle gambe o dei piedi — montate in
   composizioni a due o tre riquadri. La grana della pellicola è ben visibile,
   con lievi graffi, polvere o micro-imperfezioni superficiali tipiche delle
-  vecchie stampe/pellicole analogiche e della loro digitalizzazione.   Luce,
-  contrasto e gamma dinamica: Le scene all’aperto (spiaggia, mare, sabbia,
-  alberi) mostrano una luce forte, spesso estiva o di pieno giorno, con ombre
-  nette proiettate al suolo. Nei riquadri in negativo le alte luci del positivo
-  diventano zone scure o bluastre e le ombre appaiono chiare/lattiginose,
-  alterando la percezione immediata dei volti e degli abiti.   Composizione e
-  taglio: Molti riquadri sono "decapitati" o frammentati per scelta o per
-  conservazione parziale del fotogramma: compaiono gambe nell’acqua, piedi sulla
-  sabbia, una mano che stringe un bordo o un’inquadratura ravvicinata sul viso e
-  sulle mani. Questo crea una forte tensione tra dettaglio documentario (la
-  carrozzina, la panchina in legno, i vestiti, le calzature) e frammento
-  incompleto.   Stato di conservazione e resa web: La risoluzione e il contrasto
-  sono adatti a una fruizione a schermo o a un progetto narrativo/editoriale, ma
-  presentano lievi cali di nitidezza e dominanti cromatiche disomogenee tra un
-  riquadro e l’altro. Se volessi valorizzarle in un progetto digitale o
-  editoriale, converrebbe uniformare la gestione dei negativi (decidendo se
-  mantenerli come scelta espressiva o convertirli in positivo) e bilanciare il
-  bianco del margine.
+  vecchie stampe/pellicole analogiche e della loro digitalizzazione.
 dimensioni: 15 x 15 cm.
 note_processo: >-
   In questo lavoro ho guardato all'infanzia dei miei parenti non come a un
