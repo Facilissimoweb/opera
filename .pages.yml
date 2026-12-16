@@ -129,9 +129,14 @@ content:
         list: true
       - name: collegati
         label: Opere collegate
-        type: string
-        list: true
-        description: "Scrivi il titolo esatto di altre opere del sito (per esempio: Soglia n. 4). Ogni titolo diventa un link nella scheda, con la categoria e l'anno. Un titolo per riga. Maiuscole, minuscole e accenti non contano. Puoi anche incollare un indirizzo interno come /poesia/ o un link completo."
+        type: reference
+        description: "Scegli le opere da collegare dall'elenco delle opere esistenti (cerca per titolo). Ogni opera scelta diventa un link nella scheda, con la categoria e l'anno. Un'opera non può collegarsi a se stessa."
+        options:
+          collection: opere
+          multiple: true
+          search: title
+          value: "{path}"
+          label: "{primary}"
       - name: laboratorio
         label: Mostra nel Laboratorio
         type: boolean

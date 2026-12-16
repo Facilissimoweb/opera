@@ -93,11 +93,15 @@ export default function(eleventyConfig) {
 	eleventyConfig.addFilter("collegatiOpere", (list, items, currentUrl, categorie) => {
 		const voci = Array.isArray(list) ? list : list ? [list] : [];
 		const perTitolo = new Map();
+		const perPercorso = new Map();
+		const pulisciPercorso = (p) => String(p || "").replace(/\\/g, "/").replace(/^\.\//, "").trim();
 		for (const item of items || []) {
 			const titolo = normalizza(item.data.title);
 			const slug = normalizza(item.fileSlug);
 			if (titolo) perTitolo.set(titolo, item);
 			if (slug) perTitolo.set(slug, item);
+			const percorso = pulisciPercorso(item.inputPath);
+			if (percorso) perPercorso.set(percorso.toLowerCase(), item);
 		}
 
 		const risultati = [];
@@ -111,9 +115,11 @@ export default function(eleventyConfig) {
 				continue;
 			}
 
-			const item = perTitolo.get(normalizza(testo));
+			// Riferimento scelto da Pages CMS: percorso del file, es. content/opere/soglia-n-4.md
+			// (accetta anche i vecchi titoli scritti a mano)
+			const item = perPercorso.get(pulisciPercorso(testo).toLowerCase()) || perTitolo.get(normalizza(testo));
 			if (!item) {
-				console.warn(`[opere collegate] Titolo non trovato: "${testo}"`);
+				console.warn(`[opere collegate] Opera non trovata: "${testo}"`);
 				continue;
 			}
 			if (item.url === currentUrl) continue;
