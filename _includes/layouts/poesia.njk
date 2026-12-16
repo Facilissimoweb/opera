@@ -1,6 +1,7 @@
 ---
 layout: layouts/base.njk
 ---
+{% set collegamenti = collegati | collegatiOpere(collections.opere, page.url, categorie) %}
 <article class="wrap poem">
 	<header class="page-head">
 		<p class="eyebrow"><a href="/poesia/">Poesia</a></p>
@@ -17,6 +18,8 @@ layout: layouts/base.njk
 	{% if nota %}
 	<p class="poem-note">{{ nota }}</p>
 	{% endif %}
+
+	{% include "partials/opera-links.njk" %}
 
 	<p class="poem-back"><a href="/poesia/">← Tutte le poesie</a></p>
 </article>

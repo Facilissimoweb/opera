@@ -187,6 +187,16 @@ content:
         label: Nota (facoltativa)
         type: text
         description: "Una riga di commento sotto la poesia."
+      - name: collegati
+        label: Opere collegate
+        type: reference
+        description: "Scegli le opere da collegare alla poesia dall'elenco delle opere esistenti (cerca per titolo). Ogni opera scelta diventa un link sotto la poesia, con la categoria e l'anno."
+        options:
+          collection: opere
+          multiple: true
+          search: title
+          value: "{path}"
+          label: "{primary}"
       - name: draft
         label: Bozza (non pubblicare)
         type: boolean

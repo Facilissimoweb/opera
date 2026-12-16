@@ -46,7 +46,7 @@ Cosa cambi dalle voci del browser:
 - **Pagina Laboratorio**: titolo, sopratitolo, frase di apertura, paragrafo introduttivo e testo quando l'elenco è vuoto (`content/laboratorio.njk`).
 - **Pagina Archivio**: titolo, sopratitolo, frase di apertura e testo quando l'archivio è vuoto (`content/archivio.njk`).
 - **Pagina Poesia**: titolo, sopratitolo, frase di apertura e testo quando non ci sono poesie (`content/poesia.njk`).
-- **Poesie**: titolo, data, testo della poesia, nota facoltativa e bozza (`content/poesie/`). Gli a capo restano com'è scritti; una riga vuota separa le strofe.
+- **Poesie**: titolo, data, testo della poesia, nota facoltativa, opere collegate e bozza (`content/poesie/`). Gli a capo restano com'è scritti; una riga vuota separa le strofe.
 - **Impostazioni sito**: nome, tagline, descrizione, autore, email, immagine social, riga e link del piè di pagina (`_data/metadata.json`).
 - **Categorie**: nomi, nomi brevi, nomi singolari e descrizioni delle categorie (`_data/categorie.json`).
 
@@ -85,7 +85,7 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 - **Video**: aggiungi `video: "https://vimeo.com/ID"` oppure un link YouTube, più `durata`, `formato` e un'immagine di copertina in `immagine`. Il player si carica solo al clic. Puoi aggiungere altre immagini nel campo **Galleria** (`immagini`): compaiono sotto la scheda, per esempio fotogrammi o immagini di scena.
 - **Audio**: usa `categoria: audio` e aggiungi `audio: "/audio/nome-file.mp3"`, più `durata` e `formato` se servono. `immagine` è facoltativa e diventa la copertina del player.
 - **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.
-- **Opere collegate**: in Pages CMS scegli le opere dal campo **Opere collegate**: si apre l'elenco delle opere esistenti e cerchi per titolo. Ogni opera scelta diventa un link nella scheda, con categoria e anno. Un'opera non può collegarsi a se stessa. Pages CMS salva il percorso del file (per esempio `content/opere/soglia-n-4.md`); da file puoi scrivere `collegati: ["content/opere/soglia-n-4.md"]`. Funzionano ancora anche i titoli scritti a mano e gli indirizzi come `/poesia/` o un link completo. Un collegamento che non corrisponde a nessuna opera viene saltato e segnalato nel momento della build.
+- **Opere collegate**: in Pages CMS scegli le opere dal campo **Opere collegate**: si apre l'elenco delle opere esistenti e cerchi per titolo. Ogni opera scelta diventa un link nella scheda, con categoria e anno. Un'opera non può collegarsi a se stessa. Pages CMS salva il percorso del file (per esempio `content/opere/soglia-n-4.md`); da file puoi scrivere `collegati: ["content/opere/soglia-n-4.md"]`. Funzionano ancora anche i titoli scritti a mano e gli indirizzi come `/poesia/` o un link completo. Un collegamento che non corrisponde a nessuna opera viene saltato e segnalato nel momento della build. Anche le poesie hanno il campo **Opere collegate**: scegli le opere dallo stesso elenco e compaiono come link sotto la poesia.
 - **Bozze**: aggiungi `draft: true`; in locale è visibile, nella build di produzione viene esclusa.
 
 ## Aggiungere una poesia (da file)
@@ -102,6 +102,8 @@ testo: |
 
   Dopo una riga vuota inizia la strofa successiva.
 nota: "Una riga di commento, se serve."
+# Opere collegate alla poesia (percorsi o titoli delle opere)
+# collegati: ["content/opere/bianco-e-nero-in-inverno.md"]
 ---
 ```
 

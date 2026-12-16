@@ -157,21 +157,7 @@ layout: layouts/base.njk
 		{% endif %}
 		{% endif %}
 
-		{% if collegamenti | length %}
-		<section class="opera-links" aria-label="Opere collegate">
-			<h2 class="opera-links-title">Opere collegate</h2>
-			<ul class="opera-links-list">
-				{% for link in collegamenti %}
-				<li>
-					<a href="{{ link.url }}">
-						<span class="opera-links-name">{{ link.title }}</span>
-						{% if link.meta %}<span class="opera-links-meta">{{ link.meta }}</span>{% endif %}
-					</a>
-				</li>
-				{% endfor %}
-			</ul>
-		</section>
-		{% endif %}
+		{% include "partials/opera-links.njk" %}
 
 		<nav class="opera-pager" aria-label="Altre opere nel flusso">
 			{% if piuRecente %}
