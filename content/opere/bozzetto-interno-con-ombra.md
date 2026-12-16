@@ -17,7 +17,7 @@ tags:
   - cinismo
   - dentro
 laboratorio: false
-in_evidenza: true
+in_evidenza: false
 draft: false
 ---
 Stamattina c'è nebbia, non mi va di uscire subito. Ho dormito male. Le osse sbattono l'una sull'altra. Dormire scomodi è qualcosa di insopportabile. Sei Sempre vigile, pronta. Il minimo movimento diventa un fare reale, cosciente, attento, sveglio. Ieri sera, la televisione di mia madre, che parla, alti, bassi cose che si rompono. Il mio udito è certamente fuori dalla norma, manco fossi pipistrello. Nell'altra casa, quella coi Gigli, di notte, d'estate entravano i pipistrelli. Mi manca quella casa // era luminosa e dipinta e curata e con le piante//. Mi piacciono i pipistrelli. Credo anche di somigliare ad un pipistrello, fisicamente, non in ultimo per questa cosa dell'udito. - Stamattina poi c'era Pata in casa, abbiamo parlato di Elizabeth -- mia madre si è offesa. Non capisco perchè sia, a tratti, così infantile.
