@@ -73,6 +73,8 @@ immagine: "/img/opere/nuovo-dipinto.jpg"
 immagine_alt: "Descrizione dell'immagine per l'accessibilità."
 note_processo: "Note di lavorazione mostrate nella scheda."
 tags: [olio, studio]
+# Opere collegate: titoli di altre opere (o indirizzi come /poesia/)
+# collegati: ["Soglia n. 4", "Cortile in nebbia"]
 ---
 
 Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
@@ -83,6 +85,7 @@ Testo esteso in Markdown: riflessioni, dettagli, storia dell'opera.
 - **Video**: aggiungi `video: "https://vimeo.com/ID"` oppure un link YouTube, più `durata`, `formato` e un'immagine di copertina in `immagine`. Il player si carica solo al clic. Puoi aggiungere altre immagini nel campo **Galleria** (`immagini`): compaiono sotto la scheda, per esempio fotogrammi o immagini di scena.
 - **Audio**: usa `categoria: audio` e aggiungi `audio: "/audio/nome-file.mp3"`, più `durata` e `formato` se servono. `immagine` è facoltativa e diventa la copertina del player.
 - **Diario / Note**: solo testo (oppure `immagine` se serve). Senza immagine la scheda diventa una citazione tipografica.
+- **Opere collegate**: in Pages CMS compila il campo **Opere collegate** con i titoli esatti di altre opere (un titolo per riga). Ogni titolo diventa un link nella scheda, con categoria e anno. Maiuscole, minuscole e accenti non contano. Puoi anche incollare un indirizzo interno come `/poesia/` o un link completo. Da file: `collegati: ["Soglia n. 4", "Cortile in nebbia"]`. Un titolo che non corrisponde a nessuna opera viene saltato e segnalato nel momento della build.
 - **Bozze**: aggiungi `draft: true`; in locale è visibile, nella build di produzione viene esclusa.
 
 ## Aggiungere una poesia (da file)

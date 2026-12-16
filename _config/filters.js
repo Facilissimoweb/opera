@@ -80,6 +80,55 @@ export default function(eleventyConfig) {
 
 	eleventyConfig.addFilter("videoEmbed", videoEmbed);
 
+	// Opere collegate: converte i titoli (o i nomi file, o gli URL) in link.
+	// Maiuscole, minuscole, accenti e punteggiatura non contano.
+	const normalizza = (s) =>
+		String(s || "")
+			.normalize("NFD")
+			.replace(/[\u0300-\u036f]/g, "")
+			.toLowerCase()
+			.replace(/[^a-z0-9]+/g, " ")
+			.trim();
+
+	eleventyConfig.addFilter("collegatiOpere", (list, items, currentUrl, categorie) => {
+		const voci = Array.isArray(list) ? list : list ? [list] : [];
+		const perTitolo = new Map();
+		for (const item of items || []) {
+			const titolo = normalizza(item.data.title);
+			const slug = normalizza(item.fileSlug);
+			if (titolo) perTitolo.set(titolo, item);
+			if (slug) perTitolo.set(slug, item);
+		}
+
+		const risultati = [];
+		for (const voce of voci) {
+			const testo = String(voce || "").trim();
+			if (!testo) continue;
+
+			// Link diretto, per esempio /poesia/ o https://...
+			if (/^(\/|https?:\/\/)/.test(testo)) {
+				risultati.push({ url: testo, title: testo, meta: "" });
+				continue;
+			}
+
+			const item = perTitolo.get(normalizza(testo));
+			if (!item) {
+				console.warn(`[opere collegate] Titolo non trovato: "${testo}"`);
+				continue;
+			}
+			if (item.url === currentUrl) continue;
+
+			const cat = categorie && categorie[item.data.categoria];
+			const anno = DateTime.fromJSDate(item.date, { zone: "utc" }).year;
+			risultati.push({
+				url: item.url,
+				title: item.data.title,
+				meta: [cat ? cat.label : item.data.categoria, anno].filter(Boolean).join(" · "),
+			});
+		}
+		return risultati;
+	});
+
 	// Testo di una poesia: conserva gli a capo, strofe separate da riga vuota
 	eleventyConfig.addFilter("versi", (text) => {
 		if (!text) {

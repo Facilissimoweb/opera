@@ -5,6 +5,7 @@ layout: layouts/base.njk
 {% set catLabel = cat.label %}
 {% set annata = page.date | anno %}
 {% set embed = video | videoEmbed %}
+{% set collegamenti = collegati | collegatiOpere(collections.opere, page.url, categorie) %}
 {% set piuRecente = collections.opere | getPreviousCollectionItem %}
 {% set piuVecchio = collections.opere | getNextCollectionItem %}
 
@@ -154,6 +155,22 @@ layout: layouts/base.njk
 			{{ content | safe }}
 		</div>
 		{% endif %}
+		{% endif %}
+
+		{% if collegamenti | length %}
+		<section class="opera-links" aria-label="Opere collegate">
+			<h2 class="opera-links-title">Opere collegate</h2>
+			<ul class="opera-links-list">
+				{% for link in collegamenti %}
+				<li>
+					<a href="{{ link.url }}">
+						<span class="opera-links-name">{{ link.title }}</span>
+						{% if link.meta %}<span class="opera-links-meta">{{ link.meta }}</span>{% endif %}
+					</a>
+				</li>
+				{% endfor %}
+			</ul>
+		</section>
 		{% endif %}
 
 		<nav class="opera-pager" aria-label="Altre opere nel flusso">

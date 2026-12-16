@@ -127,6 +127,11 @@ content:
         label: Parole chiave
         type: string
         list: true
+      - name: collegati
+        label: Opere collegate
+        type: string
+        list: true
+        description: "Scrivi il titolo esatto di altre opere del sito (per esempio: Soglia n. 4). Ogni titolo diventa un link nella scheda, con la categoria e l'anno. Un titolo per riga. Maiuscole, minuscole e accenti non contano. Puoi anche incollare un indirizzo interno come /poesia/ o un link completo."
       - name: laboratorio
         label: Mostra nel Laboratorio
         type: boolean
