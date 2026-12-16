@@ -1,17 +1,20 @@
 ---
-title: "Bozzetto per Interno con ombra"
-date: 2025-10-10
+title: La Nebbia
+date: 2026-12-16
 categoria: diario
+estratto: Riflessioni mattutine, nebbia e pipistrelli.
+immagine: /img/opere/cortile.jpg
+immagini: []
+immagine_alt: La nebbia di oggi
+note_processo: >-
+  Matita 4B e carboncino su carta ruvida. Le scale di grigi a margine servono a
+  fissare i rapporti di valore prima di passare al colore.
+tags:
+  - bozzetti
+  - disegno
+  - ombra
 laboratorio: true
-estratto: "Studi di ombra e scale di grigi su un foglio di quaderno: il primo passo di un quadro che forse non farò."
-immagine: "/img/opere/bozzetto.jpg"
-immagine_alt: "Pagina di quaderno con schizzi a matita e carboncino: studi di ombre di una finestra, scale tonali e figure abbozzate."
-note_processo: "Matita 4B e carboncino su carta ruvida. Le scale di grigi a margine servono a fissare i rapporti di valore prima di passare al colore."
-tags: [bozzetti, disegno, ombra]
+in_evidenza: true
+draft: false
 ---
-
-Questo foglio è rimasto appeso in studio per mesi. Volevo dipingere un interno con una figura ferma e un'ombra lunghissima sul pavimento, ma non ho mai trovato la composizione giusta.
-
-Mi è servito però per altro: le scale di grigi a margine sono diventate il metodo che uso ancora oggi prima di iniziare un dipinto. Prima di scegliere il colore, decido quanti valori ci sono e quanto pesa ciascuno.
-
-Il quadro non l'ho fatto. Il bozzetto è rimasto, e forse vale più del quadro che avrei dipinto.
+Ho dormito male. Le osse s'intrecciano l'una sull'altra. Dormire scomodi è qualcosa di insopportabile. Sei Sempre vigile, pronto a fare qualcosa. Un movimento millimetrico che, ora, sembra una maratona. La televisione di mia madre, che parla. Ho un udito formidabile, che neanche un pipistrello. Nell'altra casa, quella coi Gigli, d'estate in camera entravano i pipistrelli🤍... adorati. Mi piacciono i pipistrelli. Credo anche di somigliare ad un pipistrello, fisicamente, non in ultimo per questa cosa dell'udito.
