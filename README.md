@@ -18,7 +18,7 @@ npm run build     # build di produzione nella cartella _site/
 | `content/opere/` | Un file `.md` per ogni opera, foto, video o nota del diario |
 | `content/poesie/` | Un file `.md` per ogni poesia (sezione Poesia, pagina `/poesia/`) |
 | `_data/metadata.json` | Nome del sito, descrizione, URL, autore, email, immagine social, testi e link del piè di pagina |
-| `_data/categorie.json` | Categorie del flusso (Quadri, Foto, Video, Audio, Diario / Note, Poesia) e relative descrizioni |
+| `_data/categorie.json` | Categorie del flusso (Quadri, Mixed media digitale, Foto, Video, Audio, Diario / Note, Poesia) e relative descrizioni |
 | `_config/filters.js` | Filtri Nunjucks: date in italiano, filtro per categoria, raggruppamento per anno, embed video, Markdown in HTML |
 | `_config/collections.js` | Collezioni `opere`, `laboratorio`, `evidenza`, `poesie`, `archivio` |
 | `_includes/layouts/` | Layout: `base.njk`, `home.njk`, `page.njk`, `opera.njk`, `poesia.njk` |

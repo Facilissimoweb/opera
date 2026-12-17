@@ -52,6 +52,7 @@ content:
         options:
           values:
             - { value: quadri, label: Quadri }
+            - { value: mixed, label: Mixed media digitale }
             - { value: foto, label: Foto }
             - { value: video, label: Video }
             - { value: audio, label: Audio }
@@ -438,6 +439,22 @@ content:
     fields:
       - name: quadri
         label: Quadri
+        type: object
+        fields:
+          - name: label
+            label: Nome
+            type: string
+          - name: shortLabel
+            label: Nome breve (facoltativo)
+            type: string
+          - name: singular
+            label: Nome singolare
+            type: string
+          - name: description
+            label: Descrizione
+            type: text
+      - name: mixed
+        label: Mixed media digitale
         type: object
         fields:
           - name: label

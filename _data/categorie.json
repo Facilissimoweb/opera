@@ -4,6 +4,11 @@
 		"singular": "Quadro",
 		"description": "Dipinti su tela e su carta: colore, materia e stratificazioni."
 	},
+	"mixed": {
+		"label": "Mixed media digitale",
+		"singular": "Mixed media digitale",
+		"description": "Immagini ibride: fotografie, segni e texture lavorati in digitale."
+	},
 	"foto": {
 		"label": "Foto",
 		"singular": "Fotografia",
