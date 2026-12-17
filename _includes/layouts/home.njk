@@ -3,6 +3,7 @@ layout: layouts/base.njk
 ---
 {% set opere = collections.opere %}
 {% set hero = collections.evidenza | first %}
+{% set immagini = immagini_hero | immaginiHero %}
 
 <div class="wrap">
 	<section class="hero" aria-labelledby="hero-title">
@@ -16,7 +17,10 @@ layout: layouts/base.njk
 			</div>
 		</div>
 
-		{% if hero %}
+		{% if (immagini | length) > 0 %}
+		{% set titolo = titolo_apertura %}
+		{% include "partials/hero-slides.njk" %}
+		{% elif hero %}
 		<figure class="hero-feature">
 			<a href="{{ hero.url }}" class="hero-feature-link" aria-label="Apri la scheda di {{ hero.data.title }}">
 				<img src="{{ hero.data.immagine }}" alt="{{ hero.data.immagine_alt or hero.data.title }}" fetchpriority="high" decoding="async">

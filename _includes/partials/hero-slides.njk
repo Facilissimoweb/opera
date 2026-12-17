@@ -1,0 +1,18 @@
+{% set totale = immagini | length %}
+<figure class="hero-media" data-slides>
+	<div class="hero-media-frame">
+		{% for immagine in immagini %}
+		<img class="hero-slide{% if loop.first %} is-active{% endif %}" data-slide src="{{ immagine }}" alt="{{ titolo or 'Immagine di apertura' }}{% if totale > 1 %} — immagine {{ loop.index }} di {{ totale }}{% endif %}" decoding="async"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+		{% endfor %}
+	</div>
+	{% if totale > 1 %}
+	<div class="hero-media-controls">
+		<div class="hero-media-dots">
+			{% for immagine in immagini %}
+			<button type="button" class="hero-media-dot" data-slide-to="{{ loop.index - 1 }}" aria-label="Mostra immagine {{ loop.index }} di {{ totale }}"{% if loop.first %} aria-current="true"{% endif %}></button>
+			{% endfor %}
+		</div>
+		<button type="button" class="hero-media-toggle" data-slides-toggle aria-pressed="false">Pausa</button>
+	</div>
+	{% endif %}
+</figure>

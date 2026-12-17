@@ -42,6 +42,98 @@
 	}
 
 	// ---------------------------------------------------------------
+	// 0b. Immagini in apertura a rotazione (hero di home e laboratorio)
+	// ---------------------------------------------------------------
+	for (const carousel of doc.querySelectorAll("[data-slides]")) {
+		const slides = [...carousel.querySelectorAll("[data-slide]")];
+		if (slides.length < 2) {
+			continue;
+		}
+
+		const dots = [...carousel.querySelectorAll("[data-slide-to]")];
+		const toggle = carousel.querySelector("[data-slides-toggle]");
+		const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+		const intervallo = 6000;
+		let current = 0;
+		let timer = null;
+		let userPaused = false;
+		let mouseInside = false;
+		let focusInside = false;
+
+		const show = (index) => {
+			current = (index + slides.length) % slides.length;
+			slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
+			dots.forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+		};
+
+		const stop = () => {
+			window.clearInterval(timer);
+			timer = null;
+		};
+
+		const start = () => {
+			stop();
+			if (userPaused || mouseInside || focusInside || reduceMotion.matches || doc.hidden) {
+				return;
+			}
+			timer = window.setInterval(() => show(current + 1), intervallo);
+		};
+
+		const syncToggle = () => {
+			if (!toggle) {
+				return;
+			}
+			toggle.hidden = reduceMotion.matches;
+			toggle.setAttribute("aria-pressed", String(userPaused));
+			toggle.textContent = userPaused ? "Riprendi" : "Pausa";
+		};
+
+		dots.forEach((dot, i) => {
+			dot.addEventListener("click", () => {
+				show(i);
+				start();
+			});
+		});
+
+		if (toggle) {
+			toggle.addEventListener("click", () => {
+				userPaused = !userPaused;
+				// Un clic esplicito su «Riprendi» riparte subito, anche con mouse o fuoco sopra.
+				mouseInside = false;
+				focusInside = false;
+				syncToggle();
+				start();
+			});
+		}
+
+		carousel.addEventListener("mouseenter", () => {
+			mouseInside = true;
+			stop();
+		});
+		carousel.addEventListener("mouseleave", () => {
+			mouseInside = false;
+			start();
+		});
+		carousel.addEventListener("focusin", () => {
+			focusInside = true;
+			stop();
+		});
+		carousel.addEventListener("focusout", (event) => {
+			if (!carousel.contains(event.relatedTarget)) {
+				focusInside = false;
+				start();
+			}
+		});
+		doc.addEventListener("visibilitychange", start);
+		reduceMotion.addEventListener("change", () => {
+			syncToggle();
+			start();
+		});
+		syncToggle();
+		start();
+	}
+
+	// ---------------------------------------------------------------
 	// 1. Filtri per medium (home)
 	// ---------------------------------------------------------------
 	const filterBar = doc.querySelector("[data-filter-bar]");

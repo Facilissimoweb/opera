@@ -42,8 +42,8 @@ Il sito si gestisce dal browser con [Pages CMS](https://app.pagescms.org/) (grat
 
 Cosa cambi dalle voci del browser:
 
-- **Pagina Home**: sopratitolo, titolo grande, testo di apertura (anche su più paragrafi), testi dei due pulsanti, titoli e sopratitoli delle due sezioni e testi e indirizzi dei link. I testi stanno in `content/index.njk`, nel front matter.
-- **Pagina Laboratorio**: titolo, sopratitolo, frase di apertura, paragrafo introduttivo e testo quando l'elenco è vuoto (`content/laboratorio.njk`).
+- **Pagina Home**: immagini in apertura (una o più, in rotazione automatica), sopratitolo, titolo grande, testo di apertura (anche su più paragrafi), testi dei due pulsanti, titoli e sopratitoli delle due sezioni e testi e indirizzi dei link. I testi stanno in `content/index.njk`, nel front matter.
+- **Pagina Laboratorio**: titolo, sopratitolo, frase di apertura, immagini in apertura (una o più, in rotazione automatica), paragrafo introduttivo e testo quando l'elenco è vuoto (`content/laboratorio.njk`).
 - **Pagina Archivio**: titolo, sopratitolo, frase di apertura e testo quando l'archivio è vuoto (`content/archivio.njk`).
 - **Pagina Poesia**: titolo, sopratitolo, frase di apertura e testo quando non ci sono poesie (`content/poesia.njk`).
 - **Pagina Cerca**: titolo, sopratitolo, frase di apertura, testo suggerimento nella casella e testo quando non ci sono risultati (`content/cerca.njk`).
@@ -52,6 +52,16 @@ Cosa cambi dalle voci del browser:
 - **Categorie**: nomi, nomi brevi, nomi singolari e descrizioni delle categorie, compresa Poesia (`_data/categorie.json`).
 
 Solo gli utenti GitHub con accesso in scrittura al repository possono accedere come manager. Non invitare collaboratori se il sito deve restare gestito solo da te. La configurazione dei campi è in [.pages.yml](.pages.yml).
+
+## Immagini in apertura (home e Laboratorio)
+
+Si caricano dal campo **Immagini in apertura (hero)** di Pages CMS. Da file si scrive `immagini_hero: ["/img/opere/a.jpg", "/img/opere/b.jpg"]` nel front matter di `content/index.njk` o `content/laboratorio.njk`. Il campo accetta una lista o una singola immagine; voci vuote e doppioni vengono scartati.
+
+- Con una sola immagine resta ferma. Con più immagini ruotano da sole ogni 6 secondi, con pallini per sceglierne una e il pulsante **Pausa / Riprendi**.
+- La rotazione si ferma da sola quando il mouse passa sopra l'immagine o quando il fuoco della tastiera entra nei controlli, e riparte quando escono. Un clic su **Riprendi** riparte subito, anche con mouse o fuoco ancora sopra.
+- Con «riduci movimento» attivo nel sistema la rotazione non parte da sola e il pulsante Pausa non compare.
+- Senza JavaScript si vede solo la prima immagine.
+- In home, se il campo è vuoto resta l'opera in evidenza (`in_evidenza: true`). In Laboratorio, se il campo è vuoto, la pagina resta senza immagine in apertura.
 
 ## Aggiungere un'opera o una nota (da file)
 

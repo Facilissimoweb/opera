@@ -53,6 +53,12 @@ export default function(eleventyConfig) {
 
 	eleventyConfig.addFilter("getKeys", (target) => Object.keys(target));
 
+	// Immagini di apertura: accetta una lista o una stringa, scarta voci vuote e doppioni
+	eleventyConfig.addFilter("immaginiHero", (valore) => {
+		const voci = Array.isArray(valore) ? valore : valore ? [valore] : [];
+		return [...new Set(voci.map((voce) => String(voce || "").trim()).filter(Boolean))];
+	});
+
 	// Tag interni da non mostrare nelle schede
 	eleventyConfig.addFilter("filterTagList", (tags) => {
 		return (tags || []).filter((tag) => ["all", "opera", "poesia", "posts"].indexOf(tag) === -1);

@@ -2,11 +2,18 @@
 layout: layouts/base.njk
 ---
 <div class="wrap">
-	<header class="page-head">
-		{% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
-		<h1 class="page-title">{{ title }}</h1>
-		{% if lead %}<p class="page-lead">{{ lead }}</p>{% endif %}
-	</header>
+	{% set immagini = immagini_hero | immaginiHero %}
+	<div{% if (immagini | length) > 0 %} class="page-hero"{% endif %}>
+		<header class="page-head">
+			{% if eyebrow %}<p class="eyebrow">{{ eyebrow }}</p>{% endif %}
+			<h1 class="page-title">{{ title }}</h1>
+			{% if lead %}<p class="page-lead">{{ lead }}</p>{% endif %}
+		</header>
+		{% if (immagini | length) > 0 %}
+		{% set titolo = title %}
+		{% include "partials/hero-slides.njk" %}
+		{% endif %}
+	</div>
 
 	{% if prose %}
 	<div class="prose page-prose">

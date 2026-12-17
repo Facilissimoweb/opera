@@ -208,6 +208,13 @@ content:
     type: file
     path: content/index.njk
     fields:
+      - name: immagini_hero
+        label: Immagini in apertura (hero)
+        type: image
+        description: "Carica una o più immagini per l'apertura della home. Trascinale per cambiarne l'ordine. Con più immagini ruotano da sole; se le lasci vuote resta l'opera in evidenza."
+        options:
+          multiple: true
+          unique: true
       - name: sopratitolo
         label: Sopratitolo
         type: string
@@ -267,6 +274,13 @@ content:
       - name: lead
         label: Frase di apertura
         type: text
+      - name: immagini_hero
+        label: Immagini in apertura (hero)
+        type: image
+        description: "Carica una o più immagini per l'apertura della pagina. Trascinale per cambiarne l'ordine. Con più immagini ruotano da sole."
+        options:
+          multiple: true
+          unique: true
       - name: testo_laboratorio
         label: Testo sotto la frase di apertura
         type: rich-text
