@@ -344,12 +344,11 @@ button {
 	width: 2.85rem;
 	height: 2.85rem;
 	padding: 0;
-	border: 1px solid var(--ink);
-	border-radius: 999px;
+	border: 0;
 	background: transparent;
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
-	transition: background-color 0.25s, transform 0.2s var(--ease);
+	transition: transform 0.2s var(--ease);
 }
 
 .nav-toggle:active {
@@ -370,7 +369,7 @@ button {
 	height: 2px;
 	border-radius: 2px;
 	background: var(--ink);
-	transition: transform 0.3s var(--ease), background-color 0.25s, width 0.3s var(--ease);
+	transition: transform 0.3s var(--ease), width 0.3s var(--ease);
 }
 
 .nav-toggle-bars span:first-child {
@@ -380,14 +379,6 @@ button {
 .nav-toggle-bars span:last-child {
 	bottom: 0;
 	width: 68%;
-}
-
-.site-header.nav-open .nav-toggle {
-	background: var(--ink);
-}
-
-.site-header.nav-open .nav-toggle-bars span {
-	background: var(--paper);
 }
 
 .site-header.nav-open .nav-toggle-bars span:first-child {
