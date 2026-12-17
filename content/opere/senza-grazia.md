@@ -1,7 +1,7 @@
 ---
 title: Senza Grazia
 date: 2024-01-11
-categoria: quadri
+categoria: mixed
 stato: finito
 estratto: Putti manomessi
 immagini:
@@ -21,10 +21,11 @@ note_processo: >-
   Ogni tavola è un'opera multimediale digitale in cui l'immagine trovata non
   viene copiata né restaurata, ma attraversata finché non regge una tensione
   nuova, più cruda e umana.
+tags: []
+collegati: []
 laboratorio: false
 in_evidenza: false
 draft: false
-collegati: []
 ---
 Le figure angeliche mi hanno sempre attratta, quasi fosse un'ossessione silenziosa — e non credo sia un caso che mia madre faccia di cognome *Angeli*. Questo legame intimo ha incontrato nel tempo un'iconografia che oggi è ovunque, spesso svuotata o resa puramente decorativa.
 
